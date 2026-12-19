@@ -25,6 +25,20 @@ function storeLink(path, extra){
   return u.toString();
 }
 
+// ---------- events for the store page (it forwards them to Shopify customer events and the Meta pixel; no search text or names leave the page)
+function track(name, data){
+  try { if (window.parent !== window) window.parent.postMessage({type: "bbc-finder-event", name, data: data || {}}, CFG.site.store_url); } catch(e){}
+}
+function goTop(url, ms){ setTimeout(() => { window.top.location.href = url; }, ms || 0); }
+
+function sentBanner(){
+  const p = new URLSearchParams(location.search);
+  if (p.get("contact_posted") !== "true" && p.get("request") !== "sent") return;
+  const st = $("status"); if (!st) return;
+  st.textContent = "Thanks. Your request is in, and we will reply by email.";
+  track("request_sent", {});
+}
+
 // ---------- boot
 async function boot(){
   CFG = await (await fetch("data/sheets.json")).json();
@@ -37,6 +51,7 @@ async function boot(){
   $("allPlats").href = storeLink("/collections/wisconsin-plat-maps");
   const n = Object.values(CFG.sheets).length;
   $("status").textContent = `Search ${n} plat sheets across Wisconsin.`;
+  sentBanner();
   if (params.get("q")) { $("q").value = params.get("q"); search(); }
 }
 
@@ -85,6 +100,7 @@ async function search(){
     tooMany && !$("county").value ? `Showing the ${shown.length} largest of many matches. Pick a county to narrow it down.` :
     `${shown.length} matches${tooMany ? ", largest first" : ""}. Tap one.`;
   showResults(shown);
+  track("search", {mode: isAddr ? "address" : "name", county: $("county").value || "all", results: shown.length});
   if (shown.length === 1) open(shown[0]);
 }
 
@@ -188,6 +204,7 @@ async function open(g){
     d.innerHTML = `<h2>We haven't drawn ${esc(cname)} yet.</h2>
       <p class="sub">${esc(g.own || "This parcel")} is in ${esc(cname)}, and there is no plat sheet of it on the store yet. Ask for one and we will let you know when it is ready.</p>
       <button class="btn primary big" id="askBig" type="button">Request this map</button>`;
+    track("result", {county, drawn: false, named: false});
     $("askBig").onclick = () => openRequest("custom", land, `Request a plat map of ${cname}`, "Tell us about the land. We will reply with a quote and a proof.");
     d.scrollIntoView({behavior: "smooth", block: "start"}); return;
   }
@@ -209,8 +226,10 @@ async function open(g){
     <ul class="sheets">${cards}</ul>`;
   d.querySelector(".tabs").onclick = e => { const b = e.target.closest("button[data-s]"); if (!b) return; sel = b.dataset.s; d.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x.dataset.s === sel)); draw(); };
   $("tog").onclick = () => { view = view === "zoom" ? "sheet" : "zoom"; draw(); };
-  if ($("askBig")) $("askBig").onclick = () => openRequest("name", land, "Request a map with your name",
-    "Tell us whose name should be printed and anything else you want on the sheet. We will reply with a quote and a proof.");
+  track("result", {county, drawn: true, named: namedCov.length > 0, sheets: cov.length});
+  if ($("askBig")) $("askBig").onclick = () => openRequest("name", land, "Order a map with your name",
+    "Your land outlined and named on the sheet, with the acres. We email you a proof before it prints.", g);
+  d.querySelectorAll("a[data-cart]").forEach(a => a.onclick = e => { e.preventDefault(); track("add_to_cart", {sheet: a.dataset.cart}); goTop(a.href, 200); });
   draw(); d.scrollIntoView({behavior: "smooth", block: "start"});
 }
 function sheetCard(g, c){
@@ -219,7 +238,7 @@ function sheetCard(g, c){
     : s.kind === "county" ? "Parcel lines drawn. At county scale, names go on the largest holdings only."
     : `Parcel lines drawn. Names go on holdings of ${s.holding_min_acres || 10} acres and more where the name fits.`;
   const add = storeLink("/cart/add", {id: s.variant, quantity: 1, "properties[_finder_parcel]": pid});
-  return `<li><h3>${esc(s.title)} plat map</h3><p>${line}</p><div class="acts"><a class="btn" href="${esc(storeLink(`/products/${s.handle}`))}">See the map</a><a class="btn primary" href="${esc(add)}">Add to cart</a></div></li>`;
+  return `<li><h3>${esc(s.title)} plat map</h3><p>${line}</p><div class="acts"><a class="btn" href="${esc(storeLink(`/products/${s.handle}`))}">See the map</a><a class="btn primary" data-cart="${esc(s.slug)}" href="${esc(add)}">Add to cart</a></div></li>`;
 }
 const landText = g => [g.rows.find(r => r.SITEADRESS)?.SITEADRESS, g.own, title(g.place), title(g.coname) + " County", "parcel " + g.rows.map(r => r.PARCELID).slice(0, 3).join(", ")].filter(Boolean).join("; ");
 
@@ -251,6 +270,7 @@ function draw(){
 
 // ---------- no match and requests
 function noMatch(raw){
+  track("no_match", {county: $("county").value || "all"});
   const where_ = $("county").value ? CFG.counties[$("county").value].name + " County" : "Wisconsin";
   $("status").textContent = "";
   const d = $("detail"); d.hidden = false;
@@ -260,28 +280,49 @@ function noMatch(raw){
   $("askBig").onclick = () => openRequest("find", raw, "Request this map", "Tell us where the land is. We will find it, and reply with a quote and a proof.");
   d.scrollIntoView({behavior: "smooth", block: "start"});
 }
-function openRequest(kind, land, head, lead){
+function openRequest(kind, land, head, lead, g){
   const r = $("request"); r.hidden = false;
+  r.classList.toggle("order", kind === "name");
   $("reqTitle").textContent = head; $("reqLead").textContent = lead;
   $("rWant").value = kind; if (land) $("rLand").value = land;
-  $("reqOut").hidden = true;
+  if (kind === "name") $("rPrint").value = title(g?.own || "");
+  $("reqGo").textContent = kind === "name" ? "Continue to checkout" : "Send request";
+  const out = $("reqOut"); out.hidden = true; out.className = "";
+  track("request_open", {kind});
   r.scrollIntoView({behavior: "smooth", block: "start"});
-  setTimeout(() => $("rName").focus({preventScroll: true}), 400);
+  setTimeout(() => $(kind === "name" ? "rPrint" : "rName").focus({preventScroll: true}), 400);
 }
 $("reqForm").addEventListener("submit", e => {
   e.preventDefault();
-  const c = $("county").value ? CFG.counties[$("county").value].name + " County" : (CUR ? title(CUR.coname) + " County" : "Wisconsin");
-  const want = $("rWant").selectedOptions[0].textContent;
-  const body = [`Request: ${want}`, `County: ${c}`, `Land: ${$("rLand").value}`, `Name: ${$("rName").value}`, `Email: ${$("rEmail").value}`, `Notes: ${$("rNotes").value}`, `Search: ${$("q").value}`].join("\n");
-  const rq = CFG.site.request, out = $("reqOut"); out.hidden = false;
-  if (rq.custom_variant){
-    const u = storeLink("/cart/add", {id: rq.custom_variant, quantity: 1, "properties[Request]": want, "properties[County]": c, "properties[Land]": $("rLand").value, "properties[Notes]": $("rNotes").value});
-    out.innerHTML = `Next, check out to place the request: <a href="${esc(u)}">continue to the cart</a>.`;
-    location.href = u; return;
+  const county = $("county").value ? CFG.counties[$("county").value].name + " County" : (CUR ? title(CUR.coname) + " County" : "Wisconsin");
+  const rq = CFG.site.request, out = $("reqOut");
+  const fail = msg => { out.hidden = false; out.className = "err"; out.textContent = msg; };
+  if ($("request").classList.contains("order")){
+    if (!$("rPrint").value.trim()) return fail("Tell us the name to print.");
+    const props = {"properties[Name to print]": $("rPrint").value.trim(), "properties[Land]": $("rLand").value.trim(), "properties[County]": county,
+      "properties[Notes]": $("rNotes").value.trim(), "properties[_finder_parcel]": CUR ? CUR.rows.map(r => r.PARCELID).slice(0, 8).join(", ") : ""};
+    const u = storeLink("/cart/add", Object.assign({id: rq.custom_variants[$("rPaper").value], quantity: 1}, props));
+    track("request_submit", {kind: "name", channel: "cart", paper: $("rPaper").value});
+    out.hidden = false; out.textContent = "Taking you to the cart.";
+    return goTop(u, 250);
   }
-  const m = `mailto:${rq.email}?subject=${encodeURIComponent("Plat map request, " + c)}&body=${encodeURIComponent(body)}`;
-  out.innerHTML = `Your email app should open with the request filled in. If it doesn't, send it to <a href="${esc(m)}">${esc(rq.email)}</a>.`;
-  location.href = m;
+  const email = $("rEmail").value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Add an email address so we can reply.");
+  const want = $("rWant").selectedOptions[0].textContent;
+  const body = [`Request: ${want}`, `County: ${county}`, `Land: ${$("rLand").value}`, `Notes: ${$("rNotes").value}`, `Search: ${$("q").value}`, "Sent from the Wisconsin Plat Map Search"].join("\n");
+  const fields = {"contact[name]": $("rName").value.trim(), "contact[email]": email, "contact[Request]": want,
+    "contact[County]": county, "contact[Land]": $("rLand").value.trim(), "contact[body]": body};
+  track("request_submit", {kind: $("rWant").value, channel: "contact"});
+  out.hidden = false; out.className = ""; out.textContent = "Sending your request.";
+  // Embedded: the store page posts the form from its own origin, so Shopify returns the visitor to this page.
+  if (window.parent !== window) return void window.parent.postMessage({type: "bbc-finder-contact", fields}, CFG.site.store_url);
+  const f = document.createElement("form");
+  f.method = "post"; f.action = CFG.site.store_url + "/contact"; f.target = "_top"; f.acceptCharset = "UTF-8"; f.hidden = true;
+  const add = (n, v) => { const i = document.createElement("input"); i.type = "hidden"; i.name = n; i.value = v; f.appendChild(i); };
+  add("form_type", "contact"); add("utf8", "\u2713");
+  for (const [k, v] of Object.entries(fields)) add(k, v);
+  document.body.appendChild(f);
+  setTimeout(() => f.submit(), 250);
 });
 
 function hide(id){ $(id).hidden = true; }

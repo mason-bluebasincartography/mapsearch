@@ -117,25 +117,32 @@ figcaption button{all:unset;cursor:pointer;color:var(--ink);text-decoration:unde
 #request > p{font-size:15px;margin:6px 0 0}
 #request form{display:grid;gap:14px;margin-top:14px}
 #request input,#request select,#request textarea{background:var(--card)}
-#request .btn{justify-self:start}
 #reqOut{font-size:14px}
+#request.order .only-ask,#request:not(.order) .only-order{display:none}
+#reqOut.err{color:#8a2d1f}
 </style>
 <section id="request" hidden>
   <h2 id="reqTitle">Ask us to draw it</h2>
   <p id="reqLead" class="mute">Tell us about the land and we will reply with a quote and a proof.</p>
-  <form id="reqForm">
-    <div><label for="rName">Your name</label><input id="rName" autocomplete="name"></div>
-    <div><label for="rEmail">Email</label><input id="rEmail" type="email" autocomplete="email" required></div>
+  <form id="reqForm" novalidate>
+    <div class="only-order"><label for="rPrint">Name to print on the map</label><input id="rPrint"></div>
+    <div class="only-order"><label for="rPaper">Paper</label>
+      <select id="rPaper">
+        <option value="semi">Classic semi-glossy, $79.99</option>
+        <option value="matte">Museum-quality matte, $89.99</option>
+      </select></div>
+    <div class="only-ask"><label for="rName">Your name</label><input id="rName" autocomplete="name"></div>
+    <div class="only-ask"><label for="rEmail">Email</label><input id="rEmail" type="email" autocomplete="email"></div>
     <div><label for="rLand">Land: address, parcel number, or owner name on the deed</label><input id="rLand"></div>
-    <div><label for="rWant">What you want</label>
+    <div class="only-ask"><label for="rWant">What you want</label>
       <select id="rWant">
         <option value="name">My name printed on an existing sheet</option>
         <option value="town">A sheet of my town</option>
-        <option value="custom">A custom sheet of my property</option>
+        <option value="custom">A plat map of my county</option>
         <option value="find">Help finding my land</option>
       </select></div>
     <div><label for="rNotes">Notes</label><textarea id="rNotes" rows="3"></textarea></div>
-    <button class="btn primary" type="submit">Send request</button>
+    <button class="btn primary big" id="reqGo" type="submit">Send request</button>
     <p id="reqOut" hidden></p>
   </form>
 </section>

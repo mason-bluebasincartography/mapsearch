@@ -8,7 +8,12 @@
   "max_results": 12,
   "request": {
    "email": "mason@bluebasincartography.com",
-   "custom_variant": null
+   "custom_product": "custom-wisconsin-plat-map-your-land-named",
+   "custom_variants": {
+    "semi": "68407924162874",
+    "matte": "68407924195642"
+   },
+   "contact_return_to": "/pages/find-your-land?request=sent"
   },
   "query_record_count": 200
  },
