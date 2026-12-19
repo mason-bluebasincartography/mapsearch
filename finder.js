@@ -286,7 +286,7 @@ function openRequest(kind, land, head, lead, g){
   $("reqTitle").textContent = head; $("reqLead").textContent = lead;
   $("rWant").value = kind; if (land) $("rLand").value = land;
   if (kind === "name") $("rPrint").value = title(g?.own || "");
-  $("reqGo").textContent = kind === "name" ? "Continue to checkout" : "Send request";
+  $("reqGo").textContent = kind === "name" ? "Continue to checkout" : (window.parent !== window ? "Fill in the request form" : "Send request");
   const out = $("reqOut"); out.hidden = true; out.className = "";
   track("request_open", {kind});
   r.scrollIntoView({behavior: "smooth", block: "start"});
@@ -312,17 +312,17 @@ $("reqForm").addEventListener("submit", e => {
   const body = [`Request: ${want}`, `County: ${county}`, `Land: ${$("rLand").value}`, `Notes: ${$("rNotes").value}`, `Search: ${$("q").value}`, "Sent from the Wisconsin Plat Map Search"].join("\n");
   const fields = {"contact[name]": $("rName").value.trim(), "contact[email]": email, "contact[Request]": want,
     "contact[County]": county, "contact[Land]": $("rLand").value.trim(), "contact[body]": body};
-  track("request_submit", {kind: $("rWant").value, channel: "contact"});
-  out.hidden = false; out.className = ""; out.textContent = "Sending your request.";
-  // Embedded: the store page posts the form from its own origin, so Shopify returns the visitor to this page.
-  if (window.parent !== window) return void window.parent.postMessage({type: "bbc-finder-contact", fields}, CFG.site.store_url);
-  const f = document.createElement("form");
-  f.method = "post"; f.action = CFG.site.store_url + "/contact"; f.target = "_top"; f.acceptCharset = "UTF-8"; f.hidden = true;
-  const add = (n, v) => { const i = document.createElement("input"); i.type = "hidden"; i.name = n; i.value = v; f.appendChild(i); };
-  add("form_type", "contact"); add("utf8", "\u2713");
-  for (const [k, v] of Object.entries(fields)) add(k, v);
-  document.body.appendChild(f);
-  setTimeout(() => f.submit(), 250);
+  out.hidden = false; out.className = "";
+  // Embedded: the store page fills its own contact form, which carries Shopify's spam check, and the visitor presses Send there.
+  if (window.parent !== window){
+    track("request_fill", {kind: $("rWant").value});
+    out.textContent = "Your request is filled in on the form below. Check it and press Send.";
+    return void window.parent.postMessage({type: "bbc-finder-contact", fields}, CFG.site.store_url);
+  }
+  // Standalone (not on the store): Shopify's contact form needs its own spam check, so open an email instead.
+  track("request_submit", {kind: $("rWant").value, channel: "email"});
+  out.textContent = "Opening your email app.";
+  location.href = `mailto:${rq.email}?subject=${encodeURIComponent("Plat map request: " + county)}&body=${encodeURIComponent(`Name: ${fields["contact[name]"]}\nEmail: ${email}\n` + body)}`;
 });
 
 function hide(id){ $(id).hidden = true; }
