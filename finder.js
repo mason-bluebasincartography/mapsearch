@@ -29,6 +29,11 @@ function storeLink(path, extra){
 function track(name, data){
   try { if (window.parent !== window) window.parent.postMessage({type: "bbc-finder-event", name, data: data || {}}, CFG.site.store_url); } catch(e){}
 }
+// Inside the store's iframe, scrollIntoView can't move the store page, so ask the page to scroll to the element.
+function reveal(el){
+  if (window.parent === window) return el.scrollIntoView({behavior: "smooth", block: "start"});
+  try { window.parent.postMessage({type: "bbc-finder-scroll", top: Math.round(el.getBoundingClientRect().top + window.scrollY)}, CFG.site.store_url); } catch(e){}
+}
 function goTop(url, ms){ setTimeout(() => { window.top.location.href = url; }, ms || 0); }
 
 function sentBanner(){
@@ -207,7 +212,7 @@ async function open(g){
       <button class="btn primary big" id="askBig" type="button">Request this map</button>`;
     track("result", {county, drawn: false, named: false});
     $("askBig").onclick = () => openRequest("custom", land, `Request a plat map of ${cname}`, "Tell us about the land. We will reply with a quote and a proof.");
-    d.scrollIntoView({behavior: "smooth", block: "start"}); return;
+    reveal(d); return;
   }
   const namedCov = cov.filter(c => c.labs.length);
   sel = (namedCov.find(c => c.s.kind !== "county") || namedCov[0] || cov.find(c => c.s.kind !== "county") || cov[0]).s.slug;
@@ -231,7 +236,7 @@ async function open(g){
   if ($("askBig")) $("askBig").onclick = () => openRequest("name", land, "Order a map with your name",
     "Your land outlined and named on the sheet, with the acres. We email you a proof before it prints.", g);
   d.querySelectorAll("a[data-cart]").forEach(a => a.onclick = e => { e.preventDefault(); track("add_to_cart", {sheet: a.dataset.cart}); goTop(a.href, 200); });
-  draw(); d.scrollIntoView({behavior: "smooth", block: "start"});
+  draw(); reveal(d);
 }
 function sheetCard(g, c){
   const s = c.s, pid = g.rows[0].PARCELID;
@@ -279,7 +284,7 @@ function noMatch(raw){
     <p class="sub">Many rural parcels have no street address on file, and names are listed the way the county records them (often last name first, or a trust). Try the owner's last name, or send us what you know and we will find it for you.</p>
     <button class="btn primary big" id="askBig" type="button">Request this map</button>`;
   $("askBig").onclick = () => openRequest("find", raw, "Request this map", "Tell us where the land is. We will find it, and reply with a quote and a proof.");
-  d.scrollIntoView({behavior: "smooth", block: "start"});
+  reveal(d);
 }
 function openRequest(kind, land, head, lead, g){
   const r = $("request"); r.hidden = false;
@@ -290,7 +295,7 @@ function openRequest(kind, land, head, lead, g){
   $("reqGo").textContent = kind === "name" ? "Continue to checkout" : (window.parent !== window ? "Fill in the request form" : "Send request");
   const out = $("reqOut"); out.hidden = true; out.className = "";
   track("request_open", {kind});
-  r.scrollIntoView({behavior: "smooth", block: "start"});
+  reveal(r);
   setTimeout(() => $(kind === "name" ? "rPrint" : "rName").focus({preventScroll: true}), 400);
 }
 $("reqForm").addEventListener("submit", e => {
