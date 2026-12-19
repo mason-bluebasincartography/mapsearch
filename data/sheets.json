@@ -1,0 +1,135 @@
+{
+ "counties": {
+  "sauk": {
+   "name": "Sauk",
+   "sheets": [
+    "sauk",
+    "sauk_spring_green",
+    "sauk_troy",
+    "sauk_franklin",
+    "sauk_bear_creek"
+   ],
+   "wkid": 7572,
+   "proj4": "+proj=tmerc +lat_0=42.8194444444444 +lon_0=-89.9 +k=1.0000373868 +x_0=185623.5716 +y_0=0.0051 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "data": "data/parcels_sauk.json"
+  }
+ },
+ "sheets": {
+  "sauk": {
+   "slug": "sauk",
+   "county": "sauk",
+   "kind": "county",
+   "title": "Sauk County",
+   "handle": "sauk-county-wisconsin-plat-map",
+   "variant": "68219245232442",
+   "wkid": 7572,
+   "cx": 168553.0,
+   "cy": 63828.0,
+   "scale": 100000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/sauk.jpg",
+   "img_w": 2400,
+   "img_h": 1600
+  },
+  "sauk_spring_green": {
+   "slug": "sauk_spring_green",
+   "county": "sauk",
+   "kind": "town",
+   "title": "Town of Spring Green",
+   "handle": "town-of-spring-green-sauk-county-wisconsin-plat-map",
+   "variant": "68220018164026",
+   "wkid": 7572,
+   "cx": 166361.9,
+   "cy": 41258.2,
+   "scale": 28000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF SPRING GREEN",
+    "VILLAGE OF SPRING GREEN"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/sauk_spring_green.jpg",
+   "img_w": 2400,
+   "img_h": 1600
+  },
+  "sauk_troy": {
+   "slug": "sauk_troy",
+   "county": "sauk",
+   "kind": "town",
+   "title": "Town of Troy",
+   "handle": "town-of-troy-sauk-county-wisconsin-plat-map",
+   "variant": "68219881718074",
+   "wkid": 7572,
+   "cx": 181522.5,
+   "cy": 46906.8,
+   "scale": 22000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF TROY"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/sauk_troy.jpg",
+   "img_w": 2400,
+   "img_h": 1600
+  },
+  "sauk_franklin": {
+   "slug": "sauk_franklin",
+   "county": "sauk",
+   "kind": "town",
+   "title": "Town of Franklin",
+   "handle": "town-of-franklin-sauk-county-wisconsin-plat-map",
+   "variant": "68219870118202",
+   "wkid": 7572,
+   "cx": 170181.6,
+   "cy": 54249.6,
+   "scale": 30000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF FRANKLIN",
+    "VILLAGE OF PLAIN"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/sauk_franklin.jpg",
+   "img_w": 2400,
+   "img_h": 1600
+  },
+  "sauk_bear_creek": {
+   "slug": "sauk_bear_creek",
+   "county": "sauk",
+   "kind": "town",
+   "title": "Town of Bear Creek",
+   "handle": "town-of-bear-creek-sauk-county-wisconsin-plat-map",
+   "variant": "68219862483258",
+   "wkid": 7572,
+   "cx": 162151.6,
+   "cy": 54269.6,
+   "scale": 30000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF BEAR CREEK"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/sauk_bear_creek.jpg",
+   "img_w": 2400,
+   "img_h": 1600
+  }
+ },
+ "site": {
+  "store_url": "https://bluebasincartography.com",
+  "geocoder_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+  "parcel_query_url": "https://services3.arcgis.com/n6uYoouQZW75n5WI/arcgis/rest/services/Wisconsin_Statewide_Parcels_DB/FeatureServer/0/query",
+  "nearest_parcel_max_m": 300,
+  "max_results": 12,
+  "request": {
+   "email": "mason@bluebasincartography.com",
+   "custom_variant": null
+  }
+ }
+}
