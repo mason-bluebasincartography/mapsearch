@@ -137,6 +137,7 @@ figcaption button{all:unset;cursor:pointer;color:var(--ink);text-decoration:unde
 footer{margin-top:40px;font-size:13px;line-height:1.7;letter-spacing:.4px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
 </style>
 <footer>
+  <p><a id="allPlats" class="btn" href="https://bluebasincartography.com/collections/wisconsin-plat-maps">Browse all Wisconsin plat maps</a></p>
   <p>Ownership from the Wisconsin Statewide Parcel Map, Version 12 (2026). Plat sheets are not surveys. Names are printed where a holding is large enough and the name fits; a few long names print shorter than shown here.</p>
   <p>Search covers one county at a time and shows at most a dozen matches.</p>
 </footer>
@@ -176,6 +177,7 @@ async function getJSON(url, onProgress){
 }
 async function boot(){
   CFG = await getJSON("data/sheets.json");
+  $("allPlats").href = storeLink("/collections/wisconsin-plat-maps");
   const ids = Object.keys(CFG.counties);
   $("county").innerHTML = ids.map(k => `<option value="${esc(k)}">${esc(CFG.counties[k].name)} County</option>`).join("");
   const want = (params.get("county") || "").toLowerCase();
