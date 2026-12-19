@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Find your land on a plat map</title>
+<title>Wisconsin plat map search</title>
 <meta name="claude:search" content="A search page for Blue Basin Cartography plat maps of Wisconsin. A visitor picks a county, types an address or an owner name, and sees whether that land is drawn on a printed plat sheet and whether the owner name is printed, with a pin on a preview of the sheet. Works like a property lookup or parcel finder, styled like an old county atlas.">
 <base target="_top">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +46,7 @@ header p{margin:10px 0 0;max-width:36em;font-size:15px}
   <div class="mark">Blue Basin Cartography, plat maps of Wisconsin</div>
   <h1>Is your land on the map?</h1>
   <p class="emb-q">Is your land on the map?</p>
-  <p>Search by address or owner name. We will show you where it falls on our plat sheets, and whether your name is printed.</p>
+  <p>Search all of Wisconsin by address or owner name. We will show you where your land falls on our plat sheets, and whether your name is printed.</p>
 </div></header>
 
 <main>
@@ -60,7 +60,7 @@ select{appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xml
 </style>
 <form id="search" autocomplete="off">
   <div>
-    <label for="county">County</label>
+    <label for="county">County (optional)</label>
     <select id="county"></select>
   </div>
   <div>
@@ -70,7 +70,7 @@ select{appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xml
       <button class="btn primary" type="submit">Search</button>
     </div>
   </div>
-  <p id="status">Loading the county index.</p>
+  <p id="status">Loading.</p>
 </form>
 
 <style>
@@ -104,6 +104,10 @@ figcaption button{all:unset;cursor:pointer;color:var(--ink);text-decoration:unde
 .sheets .acts{display:flex;gap:10px;flex-wrap:wrap}
 .sheets .acts .btn{padding:0 20px}
 .named-yes{color:var(--ink);font-weight:500}
+.btn.big{display:flex;width:100%;min-height:56px;font-size:16px;letter-spacing:1px}
+.askbox{background:var(--card);padding:16px 18px 18px;margin:0 0 18px}
+.askbox p{margin:0 0 12px;font-size:15px;color:var(--ink)}
+#detail > .btn.big{margin-top:6px}
 </style>
 <section id="detail" hidden aria-live="polite"></section>
 
@@ -142,249 +146,12 @@ footer{margin-top:40px;font-size:13px;line-height:1.7;letter-spacing:.4px;color:
 <footer>
   <p><a id="allPlats" class="btn" href="https://bluebasincartography.com/collections/wisconsin-plat-maps">Browse all Wisconsin plat maps</a></p>
   <p>Ownership from the Wisconsin Statewide Parcel Map, Version 12 (2026). Plat sheets are not surveys. Names are printed where a holding is large enough and the name fits; a few long names print shorter than shown here.</p>
-  <p>Search covers one county at a time and shows at most a dozen matches.</p>
+  <p>Search shows at most a dozen matches, largest holdings first. Pick a county to narrow a common name.</p>
 </footer>
 </main>
 
-<script>
-{
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const IN = 0.0254;
-let CFG = null, DATA = null, ROWS = [], CUR = null, sel = null, view = "zoom";
-const imgs = {};
-
-// ---------- text matching
-const ADDR_SYN = {ROAD:"RD",STREET:"ST",AVENUE:"AVE",DRIVE:"DR",LANE:"LN",COURT:"CT",HIGHWAY:"HWY",PARKWAY:"PKWY",CIRCLE:"CIR",PLACE:"PL",TRAIL:"TRL",BOULEVARD:"BLVD",TERRACE:"TER",NORTH:"N",SOUTH:"S",EAST:"E",WEST:"W",CTY:"COUNTY",CNTY:"COUNTY",CO:"COUNTY",CTH:"COUNTY RD",STH:"STATE HWY",USH:"US HWY",WISCONSIN:"WIS"};
-const norm = s => String(s || "").toUpperCase().replace(/&/g, " AND ").replace(/[^A-Z0-9]+/g, " ").trim();
-const addrNorm = s => norm(s).split(" ").map(t => ADDR_SYN[t] || t).join(" ");
-const hay = s => " " + s + " ";
-function matches(h, toks){ for (const t of toks) if (!h.includes(" " + t)) return 0; let exact = 0; for (const t of toks) if (h.includes(" " + t + " ")) exact++; return 1 + exact; }
-
-// ---------- UTM and links
-const params = new URLSearchParams(location.search);
-const utm = [...params].filter(([k]) => k.startsWith("utm_"));
-function storeLink(path, extra){
-  const u = new URL(path, CFG.site.store_url);
-  for (const [k, v] of (utm.length ? utm : [["utm_source","plat-finder"],["utm_medium","referral"]])) u.searchParams.set(k, v);
-  for (const [k, v] of Object.entries(extra || {})) u.searchParams.set(k, v);
-  return u.toString();
-}
-
-// ---------- load
-async function getJSON(url, onProgress){
-  const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status);
-  const rd = r.body.getReader(); const parts = []; let n = 0;
-  for (;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); n += value.length; onProgress && onProgress(n); }
-  return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
-}
-async function boot(){
-  CFG = await getJSON("data/sheets.json");
-  $("allPlats").href = storeLink("/collections/wisconsin-plat-maps");
-  const ids = Object.keys(CFG.counties);
-  $("county").innerHTML = ids.map(k => `<option value="${esc(k)}">${esc(CFG.counties[k].name)} County</option>`).join("");
-  const want = (params.get("county") || "").toLowerCase();
-  if (ids.includes(want)) $("county").value = want;
-  await loadCounty($("county").value);
-  if (params.get("q")) { $("q").value = params.get("q"); search(); }
-}
-async function loadCounty(k){
-  DATA = null; $("status").textContent = "Loading the county index.";
-  const c = CFG.counties[k];
-  DATA = await getJSON(c.data, n => $("status").textContent = `Loading the county index, ${(n/1e6).toFixed(1)} MB.`);
-  ROWS = DATA.rows.map(r => ({r, a: hay(addrNorm([r[3], r[4], r[5]].join(" "))), n: hay(norm(r[1] + " " + r[2] + " " + (r[10] || "")))}));
-  $("status").textContent = `${c.name} County is ready: ${ROWS.length.toLocaleString()} parcels.`;
-}
-
-// ---------- search
-function group(hits){
-  const g = new Map();
-  for (const h of hits){
-    const r = h.r, key = r[1] + "|" + r[4];
-    if (!g.has(key)) g.set(key, {own: r[1], own2: r[2], place: r[4], rows: [], score: 0});
-    const e = g.get(key); e.rows.push(r); e.score = Math.max(e.score, h.s);
-  }
-  return [...g.values()].map(e => { e.rows.sort((a, b) => b[6] - a[6]); e.acres = e.rows.reduce((s, r) => s + r[6], 0); return e; })
-    .sort((a, b) => b.score - a.score || b.acres - a.acres);
-}
-function search(){
-  if (!DATA) return;
-  const raw = $("q").value.trim();
-  hide("detail"); hide("request");
-  const qa = addrNorm(raw).split(" ").filter(Boolean), qn = norm(raw).split(" ").filter(Boolean);
-  if (!qn.some(t => t.length >= 3)) { $("status").textContent = "Type at least three letters of a name, or a house number and road."; hide("results"); return; }
-  const isAddr = /\d/.test(raw);
-  const hits = [];
-  for (const x of ROWS){
-    const sa = matches(x.a, qa), sn = isAddr ? 0 : matches(x.n, qn);
-    const s = Math.max(sa ? sa + (isAddr ? 5 : 0) : 0, sn ? sn + (isAddr ? 0 : 5) : 0);
-    if (s) hits.push({r: x.r, s});
-  }
-  const groups = group(hits).slice(0, CFG.site.max_results);
-  if (!groups.length) return noMatch(raw, isAddr);
-  $("status").textContent = groups.length === 1 ? "One match." : `${groups.length} matches${hits.length > groups.length ? ", best first" : ""}. Tap one.`;
-  showResults(groups);
-  if (groups.length === 1) open(groups[0]);
-}
-function showResults(groups){
-  const ul = $("results"); ul.hidden = false;
-  ul.innerHTML = groups.map((g, i) => {
-    const named = g.rows.some(r => r[9].length);
-    const addr = g.rows.find(r => r[3])?.[3];
-    const where = [addr || "No street address on file", title(g.place), `${fmtAc(g.acres)}${g.rows.length > 1 ? `, ${g.rows.length} parcels` : ""}`].join(", ");
-    return `<li><button data-i="${i}"><span class="who">${esc(g.own || "Owner not listed")}</span><span class="where">${esc(where)}</span><span class="tag ${named ? "named" : ""}">${named ? "Name printed" : "On the map"}</span></button></li>`;
-  }).join("");
-  ul.onclick = e => { const b = e.target.closest("button[data-i]"); if (b) open(groups[+b.dataset.i]); };
-}
-const title = s => String(s || "").toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\bOf\b/g, "of");
-const fmtAc = a => a >= 10 ? `${Math.round(a)} acres` : `${a.toFixed(1)} acres`;
-
-async function noMatch(raw, isAddr){
-  hide("results");
-  if (isAddr){
-    $("status").textContent = "No parcel lists that address. Looking it up on the map.";
-    const g = await geocode(raw);
-    if (g){ $("status").textContent = g.nearest ? "Closest parcel to that address." : "Found the parcel at that address."; showResults([g]); open(g); return; }
-  }
-  $("status").textContent = "We couldn't find that in " + CFG.counties[$("county").value].name + " County.";
-  openRequest("find", raw, "We couldn't find it", "Many rural parcels have no street address on file. Tell us where the land is and we will look for you.");
-}
-async function geocode(raw){
-  const c = CFG.counties[$("county").value];
-  try{
-    const u = new URL(CFG.site.geocoder_url);
-    u.searchParams.set("SingleLine", `${raw}, ${c.name} County, WI`); u.searchParams.set("outSR", c.wkid);
-    u.searchParams.set("maxLocations", "1"); u.searchParams.set("f", "json");
-    const d = await (await fetch(u)).json(); const cand = d.candidates?.[0];
-    if (!cand || cand.score < 85) return null;
-    const {x, y} = cand.location;
-    let best = null, near = false;
-    try{
-      // the parcel that contains the address point, from the statewide parcel service
-      const p = new URL(CFG.site.parcel_query_url);
-      for (const [k, v] of Object.entries({geometry: `${x},${y}`, geometryType: "esriGeometryPoint", inSR: c.wkid, spatialRel: "esriSpatialRelIntersects", outFields: "PARCELID", returnGeometry: "false", f: "json"})) p.searchParams.set(k, v);
-      const pid = (await (await fetch(p)).json()).features?.[0]?.attributes?.PARCELID;
-      best = pid && ROWS.find(o => o.r[0] === pid)?.r;
-    } catch(e){ best = null; }
-    if (!best){
-      near = true; let bd = Infinity;
-      for (const {r} of ROWS){ const dx = r[7] - x, dy = r[8] - y, dd = dx*dx + dy*dy; if (dd < bd){ bd = dd; best = r; } }
-      if (!best || Math.sqrt(bd) > CFG.site.nearest_parcel_max_m) return null;
-    }
-    return {own: best[1], own2: best[2], place: best[4], rows: [best], acres: best[6], score: 1, nearest: near, located: true};
-  } catch(e){ return null; }
-}
-
-// ---------- detail
-function coverage(g){
-  const c = CFG.counties[$("county").value];
-  return c.sheets.map((sid, i) => {
-    const s = CFG.sheets[sid];
-    const labs = [...new Set(g.rows.flatMap(r => r[9].filter(([k]) => k === i).map(([, l]) => l)))];
-    const on = s.kind === "county" || labs.length || s.places.includes(g.place);
-    return on ? {s, i, labs} : null;
-  }).filter(Boolean);
-}
-function open(g){
-  CUR = g; const cov = coverage(g);
-  const named = cov.filter(c => c.labs.length);
-  sel = (named.find(c => c.s.kind === "town") || named[0] || cov.find(c => c.s.kind === "town") || cov[0]).i;
-  view = "zoom";
-  const d = $("detail"); d.hidden = false;
-  const head = named.length ? "Your land is on the map, with your name." : "Your land is on the map.";
-  const sub = g.nearest ? "This is the parcel closest to the address you typed. Check the owner name before you order."
-    : g.located ? "Found by locating the address on the map. Check the owner name before you order."
-    : named.length ? `Printed on ${named.length === 1 ? "one sheet" : named.length + " sheets"}.`
-    : "The parcel lines are drawn, but the name isn't printed at this scale.";
-  d.innerHTML = `<h2>${esc(head)}</h2><p class="sub">${esc(sub)}</p>
-    <div class="tabs" role="tablist">${cov.map(c => `<button role="tab" data-i="${c.i}" aria-selected="${c.i === sel}">${esc(c.s.title)}</button>`).join("")}</div>
-    <figure><canvas id="cv" width="720" height="480" aria-label="Preview of the sheet with a pin on the parcel"></canvas>
-    <figcaption><span id="cap"></span><button id="tog" type="button">Show whole sheet</button></figcaption></figure>
-    <ul class="sheets">${[...cov].sort((a, b) => b.labs.length - a.labs.length || (a.s.kind === "town" ? -1 : 1)).map(c => sheetCard(g, c)).join("")}</ul>
-    ${named.length ? "" : `<p style="margin-top:18px"><button class="btn primary" id="askName" type="button">Ask for a sheet with my name</button></p>`}`;
-  d.querySelector(".tabs").onclick = e => { const b = e.target.closest("button[data-i]"); if (!b) return; sel = +b.dataset.i; d.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", +x.dataset.i === sel)); draw(); };
-  $("tog").onclick = () => { view = view === "zoom" ? "sheet" : "zoom"; draw(); };
-  const ask = $("askName");
-  if (ask) ask.onclick = () => openRequest(cov.some(c => c.s.kind === "town") ? "name" : "town", landText(g), "Ask for your name on the map",
-    "Names are printed on holdings that are large enough for the lettering. We can set yours as a featured holding, with an outline and a leader, on a sheet printed just for you.");
-  hide("request");
-  draw(); d.scrollIntoView({behavior: "smooth", block: "start"});
-}
-function sheetCard(g, c){
-  const s = c.s, pid = g.rows[0][0];
-  const line = c.labs.length ? `<span class="named-yes">Your name is printed as ${c.labs.map(l => esc(l)).join(" and ")}.</span>`
-    : s.kind === "county" ? "Parcel lines drawn. At county scale, names go on the largest holdings only."
-    : `Parcel lines drawn. Names go on holdings of ${s.holding_min_acres || 10} acres and more where the name fits.`;
-  const view = storeLink(`/products/${s.handle}`);
-  const add = storeLink("/cart/add", {id: s.variant, quantity: 1, "properties[_finder_parcel]": pid});
-  return `<li><h3>${esc(s.title)} plat map</h3><p>${line}</p><div class="acts"><a class="btn" href="${esc(view)}">See the map</a><a class="btn primary" href="${esc(add)}">Add to cart</a></div></li>`;
-}
-const landText = g => [g.rows.find(r => r[3])?.[3], g.own, title(g.place), "parcel " + g.rows.map(r => r[0]).slice(0, 3).join(", ")].filter(Boolean).join("; ");
-
-function draw(){
-  const sid = CFG.counties[$("county").value].sheets[sel], s = CFG.sheets[sid];
-  const cv = $("cv"), ctx = cv.getContext("2d");
-  const go = im => {
-    const W = im.naturalWidth, H = im.naturalHeight;
-    const px = r => [(0.5 + (r[7] - s.cx) / s.scale / IN / s.page_w_in) * W, (0.5 - (r[8] - s.cy) / s.scale / IN / s.page_h_in) * H];
-    const [x0, y0] = px(CUR.rows[0]);
-    let sx, sy, sw, sh;
-    if (view === "zoom"){ sw = s.kind === "county" ? 260 : 300; sh = sw * 2 / 3; sx = Math.min(Math.max(x0 - sw / 2, 0), W - sw); sy = Math.min(Math.max(y0 - sh / 2, 0), H - sh); }
-    else { sx = 0; sy = 0; sw = W; sh = H; }
-    cv.width = 720; cv.height = Math.round(720 * sh / sw);
-    ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
-    const k = cv.width / sw;
-    ctx.fillStyle = "rgba(83,100,110,.95)";
-    for (const r of CUR.rows.slice(1)){ const [x, y] = px(r); ctx.beginPath(); ctx.arc((x - sx) * k, (y - sy) * k, 4, 0, 7); ctx.fill(); }
-    const X = (x0 - sx) * k, Y = (y0 - sy) * k;
-    ctx.lineWidth = 6; ctx.strokeStyle = "#F0EADF"; ctx.beginPath(); ctx.arc(X, Y, 14, 0, 7); ctx.stroke();
-    ctx.lineWidth = 3; ctx.strokeStyle = "#53646E"; ctx.beginPath(); ctx.arc(X, Y, 14, 0, 7); ctx.stroke();
-    ctx.beginPath(); ctx.arc(X, Y, 3.5, 0, 7); ctx.fillStyle = "#53646E"; ctx.fill();
-    $("cap").textContent = `${s.title} sheet, 24 by 36 inches, 1:${s.scale.toLocaleString()}. Low resolution preview.`;
-    $("tog").textContent = view === "zoom" ? "Show whole sheet" : "Zoom to my land";
-  };
-  if (imgs[sid]?.complete) return go(imgs[sid]);
-  const im = imgs[sid] = new Image(); im.onload = () => go(im); im.src = s.img;
-  ctx.fillStyle = "#F4EEDD"; ctx.fillRect(0, 0, cv.width, cv.height);
-}
-
-// ---------- request
-function openRequest(kind, land, head, lead){
-  const r = $("request"); r.hidden = false;
-  $("reqTitle").textContent = head; $("reqLead").textContent = lead;
-  $("rWant").value = kind; if (land) $("rLand").value = land;
-  $("reqOut").hidden = true;
-  r.scrollIntoView({behavior: "smooth", block: "start"});
-}
-$("reqForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const c = CFG.counties[$("county").value].name + " County";
-  const want = $("rWant").selectedOptions[0].textContent;
-  const body = [`Request: ${want}`, `County: ${c}`, `Land: ${$("rLand").value}`, `Name: ${$("rName").value}`, `Email: ${$("rEmail").value}`, `Notes: ${$("rNotes").value}`, `Search: ${$("q").value}`].join("\n");
-  const rq = CFG.site.request, out = $("reqOut"); out.hidden = false;
-  if (rq.custom_variant){
-    const u = storeLink("/cart/add", {id: rq.custom_variant, quantity: 1, "properties[Request]": want, "properties[County]": c, "properties[Land]": $("rLand").value, "properties[Notes]": $("rNotes").value});
-    out.innerHTML = `Next, check out to place the request: <a href="${esc(u)}">continue to the cart</a>.`;
-    location.href = u; return;
-  }
-  const m = `mailto:${rq.email}?subject=${encodeURIComponent("Plat map request, " + c)}&body=${encodeURIComponent(body)}`;
-  out.innerHTML = `Your email app should open with the request filled in. If it doesn't, send it to <a href="${esc(m)}">${esc(rq.email)}</a>.`;
-  location.href = m;
-});
-
-function hide(id){ $(id).hidden = true; }
-$("search").addEventListener("submit", e => { e.preventDefault(); search(); });
-$("county").addEventListener("change", e => { hide("results"); hide("detail"); loadCounty(e.target.value).catch(fail); });
-const fail = err => { $("status").textContent = "The index didn't load. Reload the page to try again."; console.error(err); };
-boot().catch(fail);
-// when embedded on the store, tell the parent page how tall to make the frame
-if (window.parent !== window){
-  const post = () => window.parent.postMessage({type: "bbc-finder-height", h: Math.ceil(document.body.getBoundingClientRect().height)}, "*");
-  const ro = new ResizeObserver(post); ro.observe(document.body); post();
-}
-}
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.2/proj4.js"></script>
+<script src="finder.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

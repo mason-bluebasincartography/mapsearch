@@ -1,20 +1,1902 @@
 {
+ "built": "2026-12-18",
+ "site": {
+  "store_url": "https://bluebasincartography.com",
+  "geocoder_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
+  "parcel_query_url": "https://services3.arcgis.com/n6uYoouQZW75n5WI/arcgis/rest/services/Wisconsin_Statewide_Parcels_DB/FeatureServer/0/query",
+  "nearest_parcel_max_m": 300,
+  "max_results": 12,
+  "request": {
+   "email": "mason@bluebasincartography.com",
+   "custom_variant": null
+  },
+  "query_record_count": 200
+ },
  "counties": {
+  "adams": {
+   "name": "Adams",
+   "coname": [
+    "ADAMS"
+   ],
+   "wkid": 7528,
+   "proj4": "+proj=tmerc +lat_0=43.3666666666667 +lon_0=-90 +k=1.0000365285 +x_0=147218.6942 +y_0=0.0037 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "adams"
+   ]
+  },
+  "ashland": {
+   "name": "Ashland",
+   "coname": [
+    "ASHLAND"
+   ],
+   "wkid": 7529,
+   "proj4": "+proj=tmerc +lat_0=45.7061111111111 +lon_0=-90.6222222222222 +k=1.0000495683 +x_0=172821.9461 +y_0=0.0017 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "ashland"
+   ]
+  },
+  "barron": {
+   "name": "Barron",
+   "coname": [
+    "BARRON"
+   ],
+   "wkid": 7530,
+   "proj4": "+proj=tmerc +lat_0=45.1333333333333 +lon_0=-91.85 +k=1.0000486665 +x_0=93150 +y_0=0.0029 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "barron",
+    "barron_almena",
+    "barron_arland",
+    "barron_barron",
+    "barron_bear_lake",
+    "barron_cedar_lake",
+    "barron_chetek",
+    "barron_clinton",
+    "barron_crystal_lake",
+    "barron_cumberland",
+    "barron_dallas",
+    "barron_dovre",
+    "barron_doyle",
+    "barron_lakeland",
+    "barron_maple_grove",
+    "barron_maple_plain",
+    "barron_oak_grove",
+    "barron_prairie_farm",
+    "barron_prairie_lake",
+    "barron_rice_lake",
+    "barron_sioux_creek",
+    "barron_stanfold",
+    "barron_stanley",
+    "barron_sumner",
+    "barron_turtle_lake",
+    "barron_vance_creek"
+   ]
+  },
+  "bayfield": {
+   "name": "Bayfield",
+   "coname": [
+    "BAYFIELD"
+   ],
+   "wkid": 7531,
+   "proj4": "+proj=lcc +lat_1=46.6696483772222 +lat_0=46.6696483772222 +lon_0=-91.1527777777778 +k_0=1.0000331195 +x_0=228600.4575 +y_0=148551.4837 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "bayfield"
+   ]
+  },
+  "brown": {
+   "name": "Brown",
+   "coname": [
+    "BROWN"
+   ],
+   "wkid": 7532,
+   "proj4": "+proj=tmerc +lat_0=43 +lon_0=-88 +k=1.00002 +x_0=31600 +y_0=4600 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "brown"
+   ]
+  },
+  "buffalo": {
+   "name": "Buffalo",
+   "coname": [
+    "BUFFALO"
+   ],
+   "wkid": 7533,
+   "proj4": "+proj=tmerc +lat_0=43.4813888888889 +lon_0=-91.7972222222222 +k=1.0000382778 +x_0=175260.3502 +y_0=0.0048 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "buffalo"
+   ]
+  },
+  "burnett": {
+   "name": "Burnett",
+   "coname": [
+    "BURNETT"
+   ],
+   "wkid": 7534,
+   "proj4": "+proj=lcc +lat_1=45.8987148658333 +lat_0=45.8987148658333 +lon_0=-92.4577777777778 +k_0=1.0000383841 +x_0=64008.1276 +y_0=59445.9043 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "burnett"
+   ]
+  },
+  "calumet": {
+   "name": "Calumet",
+   "coname": [
+    "CALUMET"
+   ],
+   "wkid": 7535,
+   "proj4": "+proj=tmerc +lat_0=42.7194444444444 +lon_0=-88.5 +k=1.0000286569 +x_0=244754.8893 +y_0=0.0049 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "calumet"
+   ]
+  },
+  "chippewa": {
+   "name": "Chippewa",
+   "coname": [
+    "CHIPPEWA"
+   ],
+   "wkid": 7536,
+   "proj4": "+proj=lcc +lat_1=44.9778568986111 +lat_0=44.9778568986111 +lon_0=-91.2944444444444 +k_0=1.0000391127 +x_0=60045.72 +y_0=44091.4346 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "chippewa"
+   ]
+  },
+  "clark": {
+   "name": "Clark",
+   "coname": [
+    "CLARK"
+   ],
+   "wkid": 7537,
+   "proj4": "+proj=tmerc +lat_0=43.6 +lon_0=-90.7083333333333 +k=1.0000463003 +x_0=199949.1989 +y_0=0.0086 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "clark"
+   ]
+  },
+  "columbia": {
+   "name": "Columbia",
+   "coname": [
+    "COLUMBIA"
+   ],
+   "wkid": 7538,
+   "proj4": "+proj=lcc +lat_1=43.4625466458333 +lat_0=43.4625466458333 +lon_0=-89.3944444444444 +k_0=1.00003498 +x_0=169164.3381 +y_0=111569.6134 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "columbia"
+   ]
+  },
+  "crawford": {
+   "name": "Crawford",
+   "coname": [
+    "CRAWFORD"
+   ],
+   "wkid": 7539,
+   "proj4": "+proj=lcc +lat_1=43.200055605 +lat_0=43.200055605 +lon_0=-90.9388888888889 +k_0=1.0000349151 +x_0=113690.6274 +y_0=53703.1201 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "crawford"
+   ]
+  },
+  "dane": {
+   "name": "Dane",
+   "coname": [
+    "DANE"
+   ],
+   "wkid": 7540,
+   "proj4": "+proj=lcc +lat_1=43.0695160375 +lat_0=43.0695160375 +lon_0=-89.4222222222222 +k_0=1.0000384786 +x_0=247193.2944 +y_0=146591.9896 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "dane"
+   ]
+  },
+  "dodge": {
+   "name": "Dodge",
+   "coname": [
+    "DODGE"
+   ],
+   "wkid": 7541,
+   "proj4": "+proj=tmerc +lat_0=41.4722222222222 +lon_0=-88.775 +k=1.0000346418 +x_0=263347.7263 +y_0=0.0076 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "dodge"
+   ]
+  },
+  "door": {
+   "name": "Door",
+   "coname": [
+    "DOOR"
+   ],
+   "wkid": 7542,
+   "proj4": "+proj=tmerc +lat_0=44.4 +lon_0=-87.2722222222222 +k=1.0000187521 +x_0=158801.1176 +y_0=0.0023 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "door"
+   ]
+  },
+  "douglas": {
+   "name": "Douglas",
+   "coname": [
+    "DOUGLAS"
+   ],
+   "wkid": 7543,
+   "proj4": "+proj=tmerc +lat_0=45.8833333333333 +lon_0=-91.9166666666667 +k=1.0000385418 +x_0=59131.3183 +y_0=0.0041 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "douglas"
+   ]
+  },
+  "dunn": {
+   "name": "Dunn",
+   "coname": [
+    "DUNN",
+    "MENOMONIE"
+   ],
+   "wkid": 7544,
+   "proj4": "+proj=tmerc +lat_0=44.4083333333333 +lon_0=-91.8944444444444 +k=1.0000410324 +x_0=51816.104 +y_0=0.003 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "dunn"
+   ]
+  },
+  "eau_claire": {
+   "name": "Eau Claire",
+   "coname": [
+    "EAU CLAIRE"
+   ],
+   "wkid": 7545,
+   "proj4": "+proj=lcc +lat_1=44.8722811263889 +lat_0=44.8722811263889 +lon_0=-91.2888888888889 +k_0=1.000035079 +x_0=120091.4402 +y_0=91687.9239 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "eau_claire"
+   ]
+  },
+  "florence": {
+   "name": "Florence",
+   "coname": [
+    "FLORENCE"
+   ],
+   "wkid": 7546,
+   "proj4": "+proj=tmerc +lat_0=45.4388888888889 +lon_0=-88.1416666666667 +k=1.0000552095 +x_0=133502.6683 +y_0=0.0063 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "florence"
+   ]
+  },
+  "fond_du_lac": {
+   "name": "Fond du Lac",
+   "coname": [
+    "FOND DU LAC"
+   ],
+   "wkid": 7535,
+   "proj4": "+proj=tmerc +lat_0=42.7194444444444 +lon_0=-88.5 +k=1.0000286569 +x_0=244754.8893 +y_0=0.0049 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "fond_du_lac"
+   ]
+  },
+  "forest": {
+   "name": "Forest",
+   "coname": [
+    "FOREST"
+   ],
+   "wkid": 7547,
+   "proj4": "+proj=tmerc +lat_0=44.0055555555556 +lon_0=-88.6333333333333 +k=1.0000673004 +x_0=275844.5533 +y_0=0.0157 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "forest"
+   ]
+  },
+  "grant": {
+   "name": "Grant",
+   "coname": [
+    "GRANT"
+   ],
+   "wkid": 7548,
+   "proj4": "+proj=tmerc +lat_0=41.4111111111111 +lon_0=-90.8 +k=1.0000349452 +x_0=242316.4841 +y_0=0.01 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "grant"
+   ]
+  },
+  "green": {
+   "name": "Green",
+   "coname": [
+    "GREEN"
+   ],
+   "wkid": 7549,
+   "proj4": "+proj=lcc +lat_1=42.6375622769444 +lat_0=42.6375622769444 +lon_0=-89.8388888888889 +k_0=1.0000390487 +x_0=170078.7403 +y_0=45830.2947 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "green"
+   ]
+  },
+  "green_lake": {
+   "name": "Green Lake",
+   "coname": [
+    "GREEN LAKE"
+   ],
+   "wkid": 7550,
+   "proj4": "+proj=lcc +lat_1=43.8070001177778 +lat_0=43.8070001177778 +lon_0=-89.2416666666667 +k_0=1.0000344057 +x_0=150876.3018 +y_0=79170.7795 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "green_lake"
+   ]
+  },
+  "iowa": {
+   "name": "Iowa",
+   "coname": [
+    "IOWA"
+   ],
+   "wkid": 7551,
+   "proj4": "+proj=tmerc +lat_0=42.5388888888889 +lon_0=-90.1611111111111 +k=1.0000394961 +x_0=113081.0261 +y_0=0.0045 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "iowa"
+   ]
+  },
+  "iron": {
+   "name": "Iron",
+   "coname": [
+    "IRON"
+   ],
+   "wkid": 7552,
+   "proj4": "+proj=tmerc +lat_0=45.4333333333333 +lon_0=-90.2555555555556 +k=1.0000677153 +x_0=220980.4419 +y_0=0.0085 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "iron"
+   ]
+  },
+  "jackson": {
+   "name": "Jackson",
+   "coname": [
+    "JACKSON"
+   ],
+   "wkid": 7553,
+   "proj4": "+proj=tmerc +lat_0=44.2533351277778 +lon_0=-90.8442965194444 +k=1.0000353 +x_0=27000 +y_0=25000 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "jackson"
+   ]
+  },
+  "jefferson": {
+   "name": "Jefferson",
+   "coname": [
+    "JEFFERSON"
+   ],
+   "wkid": 7541,
+   "proj4": "+proj=tmerc +lat_0=41.4722222222222 +lon_0=-88.775 +k=1.0000346418 +x_0=263347.7263 +y_0=0.0076 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "jefferson"
+   ]
+  },
+  "juneau": {
+   "name": "Juneau",
+   "coname": [
+    "JUNEAU"
+   ],
+   "wkid": 7528,
+   "proj4": "+proj=tmerc +lat_0=43.3666666666667 +lon_0=-90 +k=1.0000365285 +x_0=147218.6942 +y_0=0.0037 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": []
+  },
+  "kenosha": {
+   "name": "Kenosha",
+   "coname": [
+    "KENOSHA"
+   ],
+   "wkid": 7554,
+   "proj4": "+proj=tmerc +lat_0=42.2166666666667 +lon_0=-87.8944444444444 +k=1.0000260649 +x_0=185928.3728 +y_0=0.0009 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": []
+  },
+  "kewaunee": {
+   "name": "Kewaunee",
+   "coname": [
+    "KEWAUNEE"
+   ],
+   "wkid": 7555,
+   "proj4": "+proj=tmerc +lat_0=43.2666666666667 +lon_0=-87.55 +k=1.0000233704 +x_0=79857.7614 +y_0=0.0012 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "kewaunee"
+   ]
+  },
+  "la_crosse": {
+   "name": "La Crosse",
+   "coname": [
+    "LA CROSSE"
+   ],
+   "wkid": 7556,
+   "proj4": "+proj=tmerc +lat_0=43.4511111111111 +lon_0=-91.3166666666667 +k=1.0000319985 +x_0=130454.6598 +y_0=0.0033 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "la_crosse"
+   ]
+  },
+  "lafayette": {
+   "name": "Lafayette",
+   "coname": [
+    "LAFAYETTE"
+   ],
+   "wkid": 7549,
+   "proj4": "+proj=lcc +lat_1=42.6375622769444 +lat_0=42.6375622769444 +lon_0=-89.8388888888889 +k_0=1.0000390487 +x_0=170078.7403 +y_0=45830.2947 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "lafayette"
+   ]
+  },
+  "langlade": {
+   "name": "Langlade",
+   "coname": [
+    "LANGLADE"
+   ],
+   "wkid": 7557,
+   "proj4": "+proj=lcc +lat_1=45.1542371052778 +lat_0=45.1542371052778 +lon_0=-89.0333333333333 +k_0=1.0000627024 +x_0=198425.197 +y_0=105279.7829 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "langlade"
+   ]
+  },
+  "lincoln": {
+   "name": "Lincoln",
+   "coname": [
+    "LINCOLN"
+   ],
+   "wkid": 7558,
+   "proj4": "+proj=tmerc +lat_0=44.8444444444444 +lon_0=-89.7333333333333 +k=1.0000599003 +x_0=116129.0323 +y_0=0.0058 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "lincoln"
+   ]
+  },
+  "manitowoc": {
+   "name": "Manitowoc",
+   "coname": [
+    "MANITOWOC"
+   ],
+   "wkid": 7555,
+   "proj4": "+proj=tmerc +lat_0=43.2666666666667 +lon_0=-87.55 +k=1.0000233704 +x_0=79857.7614 +y_0=0.0012 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "manitowoc"
+   ]
+  },
+  "marathon": {
+   "name": "Marathon",
+   "coname": [
+    "MARATHON"
+   ],
+   "wkid": 7559,
+   "proj4": "+proj=lcc +lat_1=44.9009044236111 +lat_0=44.9009044236111 +lon_0=-89.77 +k_0=1.000053289 +x_0=74676.1493 +y_0=55049.2669 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "marathon"
+   ]
+  },
+  "marinette": {
+   "name": "Marinette",
+   "coname": [
+    "MARINETTE"
+   ],
+   "wkid": 7560,
+   "proj4": "+proj=tmerc +lat_0=44.6916666666667 +lon_0=-87.7111111111111 +k=1.0000234982 +x_0=238658.8794 +y_0=0.0032 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "marinette"
+   ]
+  },
+  "marquette": {
+   "name": "Marquette",
+   "coname": [
+    "MARQUETTE"
+   ],
+   "wkid": 7550,
+   "proj4": "+proj=lcc +lat_1=43.8070001177778 +lat_0=43.8070001177778 +lon_0=-89.2416666666667 +k_0=1.0000344057 +x_0=150876.3018 +y_0=79170.7795 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "marquette"
+   ]
+  },
+  "menominee": {
+   "name": "Menominee",
+   "coname": [
+    "MENOMINEE"
+   ],
+   "wkid": 7561,
+   "proj4": "+proj=tmerc +lat_0=44.7166666666667 +lon_0=-88.4166666666667 +k=1.0000362499 +x_0=105461.0121 +y_0=0.0029 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "menominee"
+   ]
+  },
+  "milwaukee": {
+   "name": "Milwaukee",
+   "coname": [
+    "MILWAUKEE"
+   ],
+   "wkid": 7554,
+   "proj4": "+proj=tmerc +lat_0=42.2166666666667 +lon_0=-87.8944444444444 +k=1.0000260649 +x_0=185928.3728 +y_0=0.0009 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "milwaukee"
+   ]
+  },
+  "monroe": {
+   "name": "Monroe",
+   "coname": [
+    "MONROE"
+   ],
+   "wkid": 7562,
+   "proj4": "+proj=lcc +lat_1=44.0000739286111 +lat_0=44.0000739286111 +lon_0=-90.6416666666667 +k_0=1.0000434122 +x_0=204521.209 +y_0=121923.9861 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "monroe"
+   ]
+  },
+  "oconto": {
+   "name": "Oconto",
+   "coname": [
+    "OCONTO"
+   ],
+   "wkid": 7563,
+   "proj4": "+proj=tmerc +lat_0=44.3972222222222 +lon_0=-87.9083333333333 +k=1.0000236869 +x_0=182880.3676 +y_0=0.0033 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "oconto"
+   ]
+  },
+  "oneida": {
+   "name": "Oneida",
+   "coname": [
+    "ONEIDA"
+   ],
+   "wkid": 7564,
+   "proj4": "+proj=lcc +lat_1=45.7042237702778 +lat_0=45.7042237702778 +lon_0=-89.5444444444444 +k_0=1.0000686968 +x_0=70104.1401 +y_0=57588.0346 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "oneida"
+   ]
+  },
+  "outagamie": {
+   "name": "Outagamie",
+   "coname": [
+    "OUTAGAMIE"
+   ],
+   "wkid": 7535,
+   "proj4": "+proj=tmerc +lat_0=42.7194444444444 +lon_0=-88.5 +k=1.0000286569 +x_0=244754.8893 +y_0=0.0049 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "outagamie"
+   ]
+  },
+  "ozaukee": {
+   "name": "Ozaukee",
+   "coname": [
+    "OZAUKEE"
+   ],
+   "wkid": 7554,
+   "proj4": "+proj=tmerc +lat_0=42.2166666666667 +lon_0=-87.8944444444444 +k=1.0000260649 +x_0=185928.3728 +y_0=0.0009 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "ozaukee"
+   ]
+  },
+  "pepin": {
+   "name": "Pepin",
+   "coname": [
+    "PEPIN"
+   ],
+   "wkid": 7565,
+   "proj4": "+proj=lcc +lat_1=44.6361488719444 +lat_0=44.6361488719444 +lon_0=-92.2277777777778 +k_0=1.0000362977 +x_0=167640.3354 +y_0=86033.0876 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "pepin"
+   ]
+  },
+  "pierce": {
+   "name": "Pierce",
+   "coname": [
+    "PIERCE"
+   ],
+   "wkid": 7565,
+   "proj4": "+proj=lcc +lat_1=44.6361488719444 +lat_0=44.6361488719444 +lon_0=-92.2277777777778 +k_0=1.0000362977 +x_0=167640.3354 +y_0=86033.0876 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "pierce"
+   ]
+  },
+  "polk": {
+   "name": "Polk",
+   "coname": [
+    "POLK"
+   ],
+   "wkid": 7566,
+   "proj4": "+proj=tmerc +lat_0=44.6611111111111 +lon_0=-92.6333333333333 +k=1.0000433849 +x_0=141732.2823 +y_0=0.0059 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "polk",
+    "polk_lorain"
+   ]
+  },
+  "portage": {
+   "name": "Portage",
+   "coname": [
+    "PORTAGE"
+   ],
+   "wkid": 7567,
+   "proj4": "+proj=lcc +lat_1=44.4168239752778 +lat_0=44.4168239752778 +lon_0=-89.5 +k_0=1.000039936 +x_0=56388.1128 +y_0=50022.1874 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "portage"
+   ]
+  },
+  "price": {
+   "name": "Price",
+   "coname": [
+    "PRICE"
+   ],
+   "wkid": 7568,
+   "proj4": "+proj=tmerc +lat_0=44.5555555555556 +lon_0=-90.4888888888889 +k=1.0000649554 +x_0=227990.8546 +y_0=0.0109 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "price"
+   ]
+  },
+  "racine": {
+   "name": "Racine",
+   "coname": [
+    "RACINE"
+   ],
+   "wkid": 7554,
+   "proj4": "+proj=tmerc +lat_0=42.2166666666667 +lon_0=-87.8944444444444 +k=1.0000260649 +x_0=185928.3728 +y_0=0.0009 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "racine"
+   ]
+  },
+  "richland": {
+   "name": "Richland",
+   "coname": [
+    "RICHLAND"
+   ],
+   "wkid": 7569,
+   "proj4": "+proj=lcc +lat_1=43.3223129275 +lat_0=43.3223129275 +lon_0=-90.4305555555556 +k_0=1.0000375653 +x_0=202387.6048 +y_0=134255.4253 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "richland"
+   ]
+  },
+  "rock": {
+   "name": "Rock",
+   "coname": [
+    "ROCK"
+   ],
+   "wkid": 7570,
+   "proj4": "+proj=tmerc +lat_0=41.9444444444444 +lon_0=-89.0722222222222 +k=1.0000337311 +x_0=146304.2926 +y_0=0.0068 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "rock"
+   ]
+  },
+  "rusk": {
+   "name": "Rusk",
+   "coname": [
+    "RUSK"
+   ],
+   "wkid": 7571,
+   "proj4": "+proj=tmerc +lat_0=43.9194444444444 +lon_0=-91.0666666666667 +k=1.0000495976 +x_0=250546.1013 +y_0=0.0234 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "rusk"
+   ]
+  },
   "sauk": {
    "name": "Sauk",
-   "sheets": [
-    "sauk",
-    "sauk_spring_green",
-    "sauk_troy",
-    "sauk_franklin",
-    "sauk_bear_creek"
+   "coname": [
+    "SAUK"
    ],
    "wkid": 7572,
    "proj4": "+proj=tmerc +lat_0=42.8194444444444 +lon_0=-89.9 +k=1.0000373868 +x_0=185623.5716 +y_0=0.0051 +ellps=GRS80 +units=m +no_defs +type=crs",
-   "data": "data/parcels_sauk.json"
+   "sheets": [
+    "sauk",
+    "sauk_bear_creek_p",
+    "sauk_franklin_p",
+    "sauk_spring_green",
+    "sauk_troy"
+   ]
+  },
+  "sawyer": {
+   "name": "Sawyer",
+   "coname": [
+    "SAWYER"
+   ],
+   "wkid": 7573,
+   "proj4": "+proj=lcc +lat_1=45.9000991313889 +lat_0=45.9000991313889 +lon_0=-91.1166666666667 +k_0=1.0000573461 +x_0=216713.2336 +y_0=120734.1631 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "sawyer"
+   ]
+  },
+  "shawano": {
+   "name": "Shawano",
+   "coname": [
+    "SHAWANO"
+   ],
+   "wkid": 7574,
+   "proj4": "+proj=tmerc +lat_0=44.0361111111111 +lon_0=-88.6055555555556 +k=1.000032144 +x_0=262433.3253 +y_0=0.0096 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "shawano"
+   ]
+  },
+  "sheboygan": {
+   "name": "Sheboygan",
+   "coname": [
+    "SHEBOYGAN"
+   ],
+   "wkid": 7555,
+   "proj4": "+proj=tmerc +lat_0=43.2666666666667 +lon_0=-87.55 +k=1.0000233704 +x_0=79857.7614 +y_0=0.0012 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "sheboygan"
+   ]
+  },
+  "st_croix": {
+   "name": "St. Croix",
+   "coname": [
+    "ST CROIX"
+   ],
+   "wkid": 7575,
+   "proj4": "+proj=tmerc +lat_0=44.0361111111111 +lon_0=-92.6333333333333 +k=1.0000381803 +x_0=165506.7302 +y_0=0.0103 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "st_croix"
+   ]
+  },
+  "taylor": {
+   "name": "Taylor",
+   "coname": [
+    "TAYLOR"
+   ],
+   "wkid": 7576,
+   "proj4": "+proj=lcc +lat_1=45.1778220858333 +lat_0=45.1778220858333 +lon_0=-90.4833333333333 +k_0=1.0000597566 +x_0=187147.5744 +y_0=107746.7522 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "taylor"
+   ]
+  },
+  "trempealeau": {
+   "name": "Trempealeau",
+   "coname": [
+    "TREMPEALEAU"
+   ],
+   "wkid": 7577,
+   "proj4": "+proj=tmerc +lat_0=43.1611111111111 +lon_0=-91.3666666666667 +k=1.0000361538 +x_0=256946.9138 +y_0=0.0041 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "trempealeau"
+   ]
+  },
+  "vernon": {
+   "name": "Vernon",
+   "coname": [
+    "VERNON"
+   ],
+   "wkid": 7578,
+   "proj4": "+proj=lcc +lat_1=43.5750329397222 +lat_0=43.5750329397222 +lon_0=-90.7833333333333 +k_0=1.0000408158 +x_0=222504.4451 +y_0=47532.0602 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "vernon"
+   ]
+  },
+  "vilas": {
+   "name": "Vilas",
+   "coname": [
+    "VILAS"
+   ],
+   "wkid": 7579,
+   "proj4": "+proj=lcc +lat_1=46.0778440905556 +lat_0=46.0778440905556 +lon_0=-89.4888888888889 +k_0=1.0000730142 +x_0=134417.0689 +y_0=50337.1092 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "vilas",
+    "vilas_little_bass",
+    "vilas_lac_du_flambeau"
+   ]
+  },
+  "walworth": {
+   "name": "Walworth",
+   "coname": [
+    "WALWORTH"
+   ],
+   "wkid": 7580,
+   "proj4": "+proj=lcc +lat_1=42.6694620969444 +lat_0=42.6694620969444 +lon_0=-88.5416666666667 +k_0=1.0000367192 +x_0=232562.8651 +y_0=111088.2224 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "walworth"
+   ]
+  },
+  "washburn": {
+   "name": "Washburn",
+   "coname": [
+    "WASHBURN"
+   ],
+   "wkid": 7581,
+   "proj4": "+proj=lcc +lat_1=45.9612198333333 +lat_0=45.9612198333333 +lon_0=-91.7833333333333 +k_0=1.0000475376 +x_0=234086.8682 +y_0=188358.6058 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "washburn",
+    "washburn_birchwood"
+   ]
+  },
+  "washington": {
+   "name": "Washington",
+   "coname": [
+    "WASHINGTON"
+   ],
+   "wkid": 7582,
+   "proj4": "+proj=tmerc +lat_0=42.9180555555556 +lon_0=-88.0638888888889 +k=1.00003738 +x_0=120091.4415 +y_0=0.003 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "washington"
+   ]
+  },
+  "waukesha": {
+   "name": "Waukesha",
+   "coname": [
+    "WAUKESHA"
+   ],
+   "wkid": 7583,
+   "proj4": "+proj=tmerc +lat_0=42.5694444444444 +lon_0=-88.225 +k=1.0000346179 +x_0=208788.418 +y_0=0.0034 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "waukesha"
+   ]
+  },
+  "waupaca": {
+   "name": "Waupaca",
+   "coname": [
+    "WAUPACA"
+   ],
+   "wkid": 7584,
+   "proj4": "+proj=tmerc +lat_0=43.4202777777778 +lon_0=-88.8166666666667 +k=1.0000333645 +x_0=185013.9709 +y_0=0.007 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "waupaca"
+   ]
+  },
+  "waushara": {
+   "name": "Waushara",
+   "coname": [
+    "WAUSHARA"
+   ],
+   "wkid": 7585,
+   "proj4": "+proj=lcc +lat_1=44.1139440458333 +lat_0=44.1139440458333 +lon_0=-89.2416666666667 +k_0=1.0000392096 +x_0=120091.4402 +y_0=45069.7587 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "waushara"
+   ]
+  },
+  "winnebago": {
+   "name": "Winnebago",
+   "coname": [
+    "WINNEBAGO"
+   ],
+   "wkid": 7535,
+   "proj4": "+proj=tmerc +lat_0=42.7194444444444 +lon_0=-88.5 +k=1.0000286569 +x_0=244754.8893 +y_0=0.0049 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "winnebago"
+   ]
+  },
+  "wood": {
+   "name": "Wood",
+   "coname": [
+    "WOOD"
+   ],
+   "wkid": 7586,
+   "proj4": "+proj=lcc +lat_1=44.3625954694444 +lat_0=44.3625954694444 +lon_0=-90 +k_0=1.0000421209 +x_0=208483.6173 +y_0=134589.754 +ellps=GRS80 +units=m +no_defs +type=crs",
+   "sheets": [
+    "wood"
+   ]
   }
  },
  "sheets": {
+  "adams": {
+   "slug": "adams",
+   "county": "adams",
+   "kind": "county",
+   "title": "Adams County",
+   "handle": "adams-county-wisconsin-plat-map",
+   "variant": "68215655694650",
+   "wkid": 7528,
+   "cx": 155258.8,
+   "cy": 64298.8,
+   "scale": 90000,
+   "page_w_in": 24,
+   "page_h_in": 36,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/adams.jpg",
+   "img_w": 1600,
+   "img_h": 2400,
+   "named": "data/named/adams.json"
+  },
+  "ashland": {
+   "slug": "ashland",
+   "county": "ashland",
+   "kind": "county",
+   "title": "Ashland County",
+   "handle": "ashland-county-wisconsin-plat-map",
+   "variant": "68213769175354",
+   "wkid": 7529,
+   "cx": 161679.0,
+   "cy": 91692.0,
+   "scale": 150000,
+   "page_w_in": 24,
+   "page_h_in": 36,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/ashland.jpg",
+   "img_w": 1600,
+   "img_h": 2400,
+   "named": "data/named/ashland.json"
+  },
+  "barron": {
+   "slug": "barron",
+   "county": "barron",
+   "kind": "county",
+   "title": "Barron County",
+   "handle": "barron-county-wisconsin-plat-map",
+   "variant": "68219253063994",
+   "wkid": 7530,
+   "cx": 81916.8,
+   "cy": 32273.800000000003,
+   "scale": 90000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/barron.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron.json"
+  },
+  "bayfield": {
+   "slug": "bayfield",
+   "county": "bayfield",
+   "kind": "county",
+   "title": "Bayfield County",
+   "handle": "bayfield-county-wisconsin-plat-map",
+   "variant": "68219241726266",
+   "wkid": 7531,
+   "cx": 206516.0,
+   "cy": 138475.0,
+   "scale": 175000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/bayfield.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/bayfield.json"
+  },
+  "brown": {
+   "slug": "brown",
+   "county": "brown",
+   "kind": "county",
+   "title": "Brown County",
+   "handle": "brown-county-wisconsin-plat-map",
+   "variant": "68219302936890",
+   "wkid": 7532,
+   "cx": 19694.800000000003,
+   "cy": 166845.8,
+   "scale": 90000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/brown.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/brown.json"
+  },
+  "buffalo": {
+   "slug": "buffalo",
+   "county": "buffalo",
+   "kind": "county",
+   "title": "Buffalo County",
+   "handle": "buffalo-county-wisconsin-plat-map",
+   "variant": "68219233468730",
+   "wkid": 7533,
+   "cx": 158817.0,
+   "cy": 92211.0,
+   "scale": 125000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/buffalo.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/buffalo.json"
+  },
+  "burnett": {
+   "slug": "burnett",
+   "county": "burnett",
+   "kind": "county",
+   "title": "Burnett County",
+   "handle": "burnett-county-wisconsin-plat-map",
+   "variant": "68219153023290",
+   "wkid": 7534,
+   "cx": 48182.0,
+   "cy": 59500.0,
+   "scale": 125000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/burnett.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/burnett.json"
+  },
+  "calumet": {
+   "slug": "calumet",
+   "county": "calumet",
+   "kind": "county",
+   "title": "Calumet County",
+   "handle": "calumet-county-wisconsin-plat-map",
+   "variant": "68219129626938",
+   "wkid": 7535,
+   "cx": 257548.0,
+   "cy": 149836.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/calumet.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/calumet.json"
+  },
+  "chippewa": {
+   "slug": "chippewa",
+   "county": "chippewa",
+   "kind": "county",
+   "title": "Chippewa County",
+   "handle": "chippewa-county-wisconsin-plat-map",
+   "variant": "68219236647226",
+   "wkid": 7536,
+   "cx": 47546.0,
+   "cy": 54839.0,
+   "scale": 100000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/chippewa.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/chippewa.json"
+  },
+  "clark": {
+   "slug": "clark",
+   "county": "clark",
+   "kind": "county",
+   "title": "Clark County",
+   "handle": "clark-county-wisconsin-plat-map",
+   "variant": "68219161903418",
+   "wkid": 7537,
+   "cx": 191322.0,
+   "cy": 125382.0,
+   "scale": 125000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/clark.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/clark.json"
+  },
+  "columbia": {
+   "slug": "columbia",
+   "county": "columbia",
+   "kind": "county",
+   "title": "Columbia County",
+   "handle": "columbia-county-wisconsin-plat-map",
+   "variant": "68219221377338",
+   "wkid": 7538,
+   "cx": 155343.2,
+   "cy": 111571.2,
+   "scale": 110000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/columbia.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/columbia.json"
+  },
+  "crawford": {
+   "slug": "crawford",
+   "county": "crawford",
+   "kind": "county",
+   "title": "Crawford County",
+   "handle": "crawford-county-wisconsin-plat-map",
+   "variant": "68219204895034",
+   "wkid": 7539,
+   "cx": 102257.8,
+   "cy": 54421.8,
+   "scale": 90000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/crawford.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/crawford.json"
+  },
+  "dane": {
+   "slug": "dane",
+   "county": "dane",
+   "kind": "county",
+   "title": "Dane County",
+   "handle": "dane-county-wisconsin-plat-map",
+   "variant": "68219165966650",
+   "wkid": 7540,
+   "cx": 231276.0,
+   "cy": 146599.0,
+   "scale": 125000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/dane.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/dane.json"
+  },
+  "dodge": {
+   "slug": "dodge",
+   "county": "dodge",
+   "kind": "county",
+   "title": "Dodge County",
+   "handle": "dodge-county-wisconsin-plat-map",
+   "variant": "68219180876090",
+   "wkid": 7541,
+   "cx": 257665.8,
+   "cy": 215748.8,
+   "scale": 90000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/dodge.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/dodge.json"
+  },
+  "door": {
+   "slug": "door",
+   "county": "door",
+   "kind": "county",
+   "title": "Door County",
+   "handle": "door-county-wisconsin-plat-map",
+   "variant": "68219335672122",
+   "wkid": 7542,
+   "cx": 136676.0,
+   "cy": 72498.0,
+   "scale": 175000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/door.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/door.json"
+  },
+  "douglas": {
+   "slug": "douglas",
+   "county": "douglas",
+   "kind": "county",
+   "title": "Douglas County",
+   "handle": "douglas-county-wisconsin-plat-map",
+   "variant": "68219633926458",
+   "wkid": 7543,
+   "cx": 42961.0,
+   "cy": 63826.0,
+   "scale": 125000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/douglas.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/douglas.json"
+  },
+  "dunn": {
+   "slug": "dunn",
+   "county": "dunn",
+   "kind": "county",
+   "title": "Dunn County",
+   "handle": "dunn-county-wisconsin-plat-map",
+   "variant": "68219204862266",
+   "wkid": 7544,
+   "cx": 37339.2,
+   "cy": 59837.2,
+   "scale": 110000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/dunn.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/dunn.json"
+  },
+  "eau_claire": {
+   "slug": "eau_claire",
+   "county": "eau_claire",
+   "kind": "county",
+   "title": "Eau Claire County",
+   "handle": "eau-claire-county-wisconsin-plat-map",
+   "variant": "68219343831354",
+   "wkid": 7545,
+   "cx": 107731.0,
+   "cy": 75534.0,
+   "scale": 100000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/eau_claire.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/eau_claire.json"
+  },
+  "florence": {
+   "slug": "florence",
+   "county": "florence",
+   "kind": "county",
+   "title": "Florence County",
+   "handle": "florence-county-wisconsin-plat-map",
+   "variant": "68219166032186",
+   "wkid": 7546,
+   "cx": 105040.29999999999,
+   "cy": 47636.2,
+   "scale": 85000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/florence.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/florence.json"
+  },
+  "fond_du_lac": {
+   "slug": "fond_du_lac",
+   "county": "fond_du_lac",
+   "kind": "county",
+   "title": "Fond du Lac County",
+   "handle": "fond-du-lac-county-wisconsin-plat-map",
+   "variant": "68219284717882",
+   "wkid": 7535,
+   "cx": 230324.0,
+   "cy": 113453.0,
+   "scale": 100000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/fond_du_lac.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/fond_du_lac.json"
+  },
+  "forest": {
+   "slug": "forest",
+   "county": "forest",
+   "kind": "county",
+   "title": "Forest County",
+   "handle": "forest-county-wisconsin-plat-map",
+   "variant": "68215656284474",
+   "wkid": 7547,
+   "cx": 257965.0,
+   "cy": 191161.0,
+   "scale": 125000,
+   "page_w_in": 24,
+   "page_h_in": 36,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/forest.jpg",
+   "img_w": 1600,
+   "img_h": 2400,
+   "named": "data/named/forest.json"
+  },
+  "grant": {
+   "slug": "grant",
+   "county": "grant",
+   "kind": "county",
+   "title": "Grant County",
+   "handle": "grant-county-wisconsin-plat-map",
+   "variant": "68219471757626",
+   "wkid": 7548,
+   "cx": 224261.0,
+   "cy": 160906.0,
+   "scale": 150000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/grant.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/grant.json"
+  },
+  "green": {
+   "slug": "green",
+   "county": "green",
+   "kind": "county",
+   "title": "Green County",
+   "handle": "green-county-wisconsin-plat-map",
+   "variant": "68219330298170",
+   "wkid": 7549,
+   "cx": 180104.0,
+   "cy": 50489.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/green.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/green.json"
+  },
+  "green_lake": {
+   "slug": "green_lake",
+   "county": "green_lake",
+   "kind": "county",
+   "title": "Green Lake County",
+   "handle": "green-lake-county-wisconsin-plat-map",
+   "variant": "68219239104826",
+   "wkid": 7550,
+   "cx": 155653.0,
+   "cy": 79262.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/green_lake.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/green_lake.json"
+  },
+  "iowa": {
+   "slug": "iowa",
+   "county": "iowa",
+   "kind": "county",
+   "title": "Iowa County",
+   "handle": "iowa-county-wisconsin-plat-map",
+   "variant": "68219200373050",
+   "wkid": 7551,
+   "cx": 104660.29999999999,
+   "cy": 52507.2,
+   "scale": 85000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/iowa.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/iowa.json"
+  },
+  "iron": {
+   "slug": "iron",
+   "county": "iron",
+   "kind": "county",
+   "title": "Iron County",
+   "handle": "iron-county-wisconsin-plat-map",
+   "variant": "68219193131322",
+   "wkid": 7552,
+   "cx": 206489.0,
+   "cy": 94756.0,
+   "scale": 125000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/iron.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/iron.json"
+  },
+  "jackson": {
+   "slug": "jackson",
+   "county": "jackson",
+   "kind": "county",
+   "title": "Jackson County",
+   "handle": "jackson-county-wisconsin-plat-map",
+   "variant": "68219237007674",
+   "wkid": 7553,
+   "cx": 19706.0,
+   "cy": 33982.0,
+   "scale": 125000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/jackson.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/jackson.json"
+  },
+  "jefferson": {
+   "slug": "jefferson",
+   "county": "jefferson",
+   "kind": "county",
+   "title": "Jefferson County",
+   "handle": "jefferson-county-wisconsin-plat-map",
+   "variant": "68219300741434",
+   "wkid": 7541,
+   "cx": 253884.0,
+   "cy": 171972.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/jefferson.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/jefferson.json"
+  },
+  "kewaunee": {
+   "slug": "kewaunee",
+   "county": "kewaunee",
+   "kind": "county",
+   "title": "Kewaunee County",
+   "handle": "kewaunee-county-wisconsin-plat-map",
+   "variant": "68219266302266",
+   "wkid": 7555,
+   "cx": 68745.0,
+   "cy": 137290.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/kewaunee.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/kewaunee.json"
+  },
+  "la_crosse": {
+   "slug": "la_crosse",
+   "county": "la_crosse",
+   "kind": "county",
+   "title": "La Crosse County",
+   "handle": "la-crosse-county-wisconsin-plat-map",
+   "variant": "68219252998458",
+   "wkid": 7556,
+   "cx": 133031.0,
+   "cy": 50751.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/la_crosse.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/la_crosse.json"
+  },
+  "lafayette": {
+   "slug": "lafayette",
+   "county": "lafayette",
+   "kind": "county",
+   "title": "Lafayette County",
+   "handle": "lafayette-county-wisconsin-plat-map",
+   "variant": "68219275215162",
+   "wkid": 7549,
+   "cx": 135318.3,
+   "cy": 48376.2,
+   "scale": 85000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/lafayette.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/lafayette.json"
+  },
+  "langlade": {
+   "slug": "langlade",
+   "county": "langlade",
+   "kind": "county",
+   "title": "Langlade County",
+   "handle": "langlade-county-wisconsin-plat-map",
+   "variant": "68219241857338",
+   "wkid": 7557,
+   "cx": 184667.2,
+   "cy": 115885.2,
+   "scale": 110000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/langlade.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/langlade.json"
+  },
+  "lincoln": {
+   "slug": "lincoln",
+   "county": "lincoln",
+   "kind": "county",
+   "title": "Lincoln County",
+   "handle": "lincoln-county-wisconsin-plat-map",
+   "variant": "68219247821114",
+   "wkid": 7558,
+   "cx": 104637.8,
+   "cy": 54822.8,
+   "scale": 90000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/lincoln.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/lincoln.json"
+  },
+  "manitowoc": {
+   "slug": "manitowoc",
+   "county": "manitowoc",
+   "kind": "county",
+   "title": "Manitowoc County",
+   "handle": "manitowoc-county-wisconsin-plat-map",
+   "variant": "68219203453242",
+   "wkid": 7555,
+   "cx": 50481.8,
+   "cy": 93703.8,
+   "scale": 90000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/manitowoc.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/manitowoc.json"
+  },
+  "marathon": {
+   "slug": "marathon",
+   "county": "marathon",
+   "kind": "county",
+   "title": "Marathon County",
+   "handle": "marathon-county-wisconsin-plat-map",
+   "variant": "68219244609850",
+   "wkid": 7559,
+   "cx": 55814.0,
+   "cy": 55143.0,
+   "scale": 150000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/marathon.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/marathon.json"
+  },
+  "marinette": {
+   "slug": "marinette",
+   "county": "marinette",
+   "kind": "county",
+   "title": "Marinette County",
+   "handle": "marinette-county-wisconsin-plat-map",
+   "variant": "68219269284154",
+   "wkid": 7560,
+   "cx": 197208.0,
+   "cy": 76638.0,
+   "scale": 175000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/marinette.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/marinette.json"
+  },
+  "marquette": {
+   "slug": "marquette",
+   "county": "marquette",
+   "kind": "county",
+   "title": "Marquette County",
+   "handle": "marquette-county-wisconsin-plat-map",
+   "variant": "68219225997626",
+   "wkid": 7550,
+   "cx": 129989.0,
+   "cy": 79794.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/marquette.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/marquette.json"
+  },
+  "menominee": {
+   "slug": "menominee",
+   "county": "menominee",
+   "kind": "county",
+   "title": "Menominee County",
+   "handle": "menominee-county-wisconsin-plat-map",
+   "variant": "68219127562554",
+   "wkid": 7561,
+   "cx": 71086.0,
+   "cy": 30089.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/menominee.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/menominee.json"
+  },
+  "milwaukee": {
+   "slug": "milwaukee",
+   "county": "milwaukee",
+   "kind": "county",
+   "title": "Milwaukee County",
+   "handle": "milwaukee-county-wisconsin-plat-map",
+   "variant": "68219249787194",
+   "wkid": 7554,
+   "cx": 172075.0,
+   "cy": 88948.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/milwaukee.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/milwaukee.json"
+  },
+  "monroe": {
+   "slug": "monroe",
+   "county": "monroe",
+   "kind": "county",
+   "title": "Monroe County",
+   "handle": "monroe-county-wisconsin-plat-map",
+   "variant": "68219230224698",
+   "wkid": 7562,
+   "cx": 193013.8,
+   "cy": 115628.8,
+   "scale": 90000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/monroe.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/monroe.json"
+  },
+  "oconto": {
+   "slug": "oconto",
+   "county": "oconto",
+   "kind": "county",
+   "title": "Oconto County",
+   "handle": "oconto-county-wisconsin-plat-map",
+   "variant": "68219310604602",
+   "wkid": 7563,
+   "cx": 139546.0,
+   "cy": 70001.0,
+   "scale": 150000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/oconto.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/oconto.json"
+  },
+  "oneida": {
+   "slug": "oneida",
+   "county": "oneida",
+   "kind": "county",
+   "title": "Oneida County",
+   "handle": "oneida-county-wisconsin-plat-map",
+   "variant": "68219244839226",
+   "wkid": 7564,
+   "cx": 51229.0,
+   "cy": 55294.0,
+   "scale": 150000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/oneida.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/oneida.json"
+  },
+  "outagamie": {
+   "slug": "outagamie",
+   "county": "outagamie",
+   "kind": "county",
+   "title": "Outagamie County",
+   "handle": "outagamie-county-wisconsin-plat-map",
+   "variant": "68219185365306",
+   "wkid": 7535,
+   "cx": 238083.0,
+   "cy": 188565.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/outagamie.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/outagamie.json"
+  },
+  "ozaukee": {
+   "slug": "ozaukee",
+   "county": "ozaukee",
+   "kind": "county",
+   "title": "Ozaukee County",
+   "handle": "ozaukee-county-wisconsin-plat-map",
+   "variant": "68219207156026",
+   "wkid": 7554,
+   "cx": 173769.0,
+   "cy": 127870.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/ozaukee.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/ozaukee.json"
+  },
+  "pepin": {
+   "slug": "pepin",
+   "county": "pepin",
+   "kind": "county",
+   "title": "Pepin County",
+   "handle": "pepin-county-wisconsin-plat-map",
+   "variant": "68219203551546",
+   "wkid": 7565,
+   "cx": 175737.8,
+   "cy": 76041.8,
+   "scale": 90000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/pepin.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/pepin.json"
+  },
+  "pierce": {
+   "slug": "pierce",
+   "county": "pierce",
+   "kind": "county",
+   "title": "Pierce County",
+   "handle": "pierce-county-wisconsin-plat-map",
+   "variant": "68219226554682",
+   "wkid": 7565,
+   "cx": 137039.8,
+   "cy": 93294.8,
+   "scale": 90000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/pierce.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/pierce.json"
+  },
+  "polk": {
+   "slug": "polk",
+   "county": "polk",
+   "kind": "county",
+   "title": "Polk County",
+   "handle": "polk-county-wisconsin-plat-map",
+   "variant": "68219430568250",
+   "wkid": 7566,
+   "cx": 136655.2,
+   "cy": 89797.2,
+   "scale": 110000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/polk.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/polk.json"
+  },
+  "portage": {
+   "slug": "portage",
+   "county": "portage",
+   "kind": "county",
+   "title": "Portage County",
+   "handle": "portage-county-wisconsin-plat-map",
+   "variant": "68219298447674",
+   "wkid": 7567,
+   "cx": 42368.8,
+   "cy": 55349.8,
+   "scale": 90000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/portage.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/portage.json"
+  },
+  "price": {
+   "slug": "price",
+   "county": "price",
+   "kind": "county",
+   "title": "Price County",
+   "handle": "price-county-wisconsin-plat-map",
+   "variant": "68219244708154",
+   "wkid": 7568,
+   "cx": 222305.0,
+   "cy": 124969.0,
+   "scale": 125000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/price.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/price.json"
+  },
+  "racine": {
+   "slug": "racine",
+   "county": "racine",
+   "kind": "county",
+   "title": "Racine County",
+   "handle": "racine-county-wisconsin-plat-map",
+   "variant": "68219154891066",
+   "wkid": 7554,
+   "cx": 164523.6,
+   "cy": 56754.6,
+   "scale": 80000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/racine.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/racine.json"
+  },
+  "richland": {
+   "slug": "richland",
+   "county": "richland",
+   "kind": "county",
+   "title": "Richland County",
+   "handle": "richland-county-wisconsin-plat-map",
+   "variant": "68219180777786",
+   "wkid": 7569,
+   "cx": 192284.6,
+   "cy": 138437.6,
+   "scale": 80000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/richland.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/richland.json"
+  },
+  "rock": {
+   "slug": "rock",
+   "county": "rock",
+   "kind": "county",
+   "title": "Rock County",
+   "handle": "rock-county-wisconsin-plat-map",
+   "variant": "68219226587450",
+   "wkid": 7570,
+   "cx": 135626.3,
+   "cy": 80594.2,
+   "scale": 85000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/rock.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/rock.json"
+  },
+  "rusk": {
+   "slug": "rusk",
+   "county": "rusk",
+   "kind": "county",
+   "title": "Rusk County",
+   "handle": "rusk-county-wisconsin-plat-map",
+   "variant": "68219186250042",
+   "wkid": 7571,
+   "cx": 231401.0,
+   "cy": 171817.0,
+   "scale": 125000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/rusk.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/rusk.json"
+  },
   "sauk": {
    "slug": "sauk",
    "county": "sauk",
@@ -32,7 +1914,945 @@
    "holding_min_acres": null,
    "img": "img/sauk.jpg",
    "img_w": 2400,
-   "img_h": 1600
+   "img_h": 1600,
+   "named": "data/named/sauk.json"
+  },
+  "sawyer": {
+   "slug": "sawyer",
+   "county": "sawyer",
+   "kind": "county",
+   "title": "Sawyer County",
+   "handle": "sawyer-county-wisconsin-plat-map",
+   "variant": "68219206598970",
+   "wkid": 7573,
+   "cx": 201232.0,
+   "cy": 120530.0,
+   "scale": 125000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/sawyer.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/sawyer.json"
+  },
+  "shawano": {
+   "slug": "shawano",
+   "county": "shawano",
+   "kind": "county",
+   "title": "Shawano County",
+   "handle": "shawano-county-wisconsin-plat-map",
+   "variant": "68219260010810",
+   "wkid": 7574,
+   "cx": 233448.0,
+   "cy": 85784.0,
+   "scale": 150000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/shawano.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/shawano.json"
+  },
+  "sheboygan": {
+   "slug": "sheboygan",
+   "county": "sheboygan",
+   "kind": "county",
+   "title": "Sheboygan County",
+   "handle": "sheboygan-county-wisconsin-plat-map",
+   "variant": "68219232387386",
+   "wkid": 7555,
+   "cx": 39860.0,
+   "cy": 50167.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/sheboygan.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/sheboygan.json"
+  },
+  "st_croix": {
+   "slug": "st_croix",
+   "county": "st_croix",
+   "kind": "county",
+   "title": "St. Croix County",
+   "handle": "st-croix-county-wisconsin-plat-map",
+   "variant": "68219247460666",
+   "wkid": 7575,
+   "cx": 167163.8,
+   "cy": 110941.8,
+   "scale": 90000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/st_croix.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/st_croix.json"
+  },
+  "taylor": {
+   "slug": "taylor",
+   "county": "taylor",
+   "kind": "county",
+   "title": "Taylor County",
+   "handle": "taylor-county-wisconsin-plat-map",
+   "variant": "68219136475450",
+   "wkid": 7576,
+   "cx": 171309.0,
+   "cy": 110999.0,
+   "scale": 125000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/taylor.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/taylor.json"
+  },
+  "trempealeau": {
+   "slug": "trempealeau",
+   "county": "trempealeau",
+   "kind": "county",
+   "title": "Trempealeau County",
+   "handle": "trempealeau-county-wisconsin-plat-map",
+   "variant": "68213776843066",
+   "wkid": 7577,
+   "cx": 247826.0,
+   "cy": 125505.0,
+   "scale": 100000,
+   "page_w_in": 24,
+   "page_h_in": 36,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/trempealeau.jpg",
+   "img_w": 1600,
+   "img_h": 2400,
+   "named": "data/named/trempealeau.json"
+  },
+  "vernon": {
+   "slug": "vernon",
+   "county": "vernon",
+   "kind": "county",
+   "title": "Vernon County",
+   "handle": "vernon-county-wisconsin-plat-map",
+   "variant": "68219226095930",
+   "wkid": 7578,
+   "cx": 202964.0,
+   "cy": 47788.0,
+   "scale": 150000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/vernon.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/vernon.json"
+  },
+  "vilas": {
+   "slug": "vilas",
+   "county": "vilas",
+   "kind": "county",
+   "title": "Vilas County",
+   "handle": "vilas-county-wisconsin-plat-map",
+   "variant": "68219185332538",
+   "wkid": 7579,
+   "cx": 115576.0,
+   "cy": 50440.0,
+   "scale": 150000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/vilas.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/vilas.json"
+  },
+  "walworth": {
+   "slug": "walworth",
+   "county": "walworth",
+   "kind": "county",
+   "title": "Walworth County",
+   "handle": "walworth-county-wisconsin-plat-map",
+   "variant": "68219194868026",
+   "wkid": 7580,
+   "cx": 223162.0,
+   "cy": 110886.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/walworth.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/walworth.json"
+  },
+  "washburn": {
+   "slug": "washburn",
+   "county": "washburn",
+   "kind": "county",
+   "title": "Washburn County",
+   "handle": "washburn-county-wisconsin-plat-map",
+   "variant": "68219525202234",
+   "wkid": 7581,
+   "cx": 219371.2,
+   "cy": 181324.2,
+   "scale": 110000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/washburn.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/washburn.json"
+  },
+  "washington": {
+   "slug": "washington",
+   "county": "washington",
+   "kind": "county",
+   "title": "Washington County",
+   "handle": "washington-county-wisconsin-plat-map",
+   "variant": "68219245035834",
+   "wkid": 7582,
+   "cx": 97207.0,
+   "cy": 49983.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/washington.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/washington.json"
+  },
+  "waukesha": {
+   "slug": "waukesha",
+   "county": "waukesha",
+   "kind": "county",
+   "title": "Waukesha County",
+   "handle": "waukesha-county-wisconsin-plat-map",
+   "variant": "68219221311802",
+   "wkid": 7583,
+   "cx": 192970.0,
+   "cy": 49967.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/waukesha.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/waukesha.json"
+  },
+  "waupaca": {
+   "slug": "waupaca",
+   "county": "waupaca",
+   "kind": "county",
+   "title": "Waupaca County",
+   "handle": "waupaca-county-wisconsin-plat-map",
+   "variant": "68219300806970",
+   "wkid": 7584,
+   "cx": 165781.8,
+   "cy": 115786.8,
+   "scale": 90000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/waupaca.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/waupaca.json"
+  },
+  "waushara": {
+   "slug": "waushara",
+   "county": "waushara",
+   "kind": "county",
+   "title": "Waushara County",
+   "handle": "waushara-county-wisconsin-plat-map",
+   "variant": "68219162100026",
+   "wkid": 7585,
+   "cx": 107483.0,
+   "cy": 45106.0,
+   "scale": 100000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/waushara.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/waushara.json"
+  },
+  "winnebago": {
+   "slug": "winnebago",
+   "county": "winnebago",
+   "kind": "county",
+   "title": "Winnebago County",
+   "handle": "winnebago-county-wisconsin-plat-map",
+   "variant": "68219301527866",
+   "wkid": 7535,
+   "cx": 223713.0,
+   "cy": 149906.0,
+   "scale": 75000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/winnebago.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/winnebago.json"
+  },
+  "wood": {
+   "slug": "wood",
+   "county": "wood",
+   "kind": "county",
+   "title": "Wood County",
+   "handle": "wood-county-wisconsin-plat-map",
+   "variant": "68219184185658",
+   "wkid": 7586,
+   "cx": 195462.8,
+   "cy": 146167.8,
+   "scale": 90000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": null,
+   "img": "img/wood.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/wood.json"
+  },
+  "barron_almena": {
+   "slug": "barron_almena",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Almena",
+   "handle": "town-of-almena-barron-county-wisconsin-plat-map",
+   "variant": "68219928543546",
+   "wkid": 7530,
+   "cx": 71771.0,
+   "cy": 32344.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF ALMENA"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_almena.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_almena.json"
+  },
+  "barron_arland": {
+   "slug": "barron_arland",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Arland",
+   "handle": "town-of-arland-barron-county-wisconsin-plat-map",
+   "variant": "68220262613306",
+   "wkid": 7530,
+   "cx": 81349.0,
+   "cy": 22697.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF ARLAND"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_arland.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_arland.json"
+  },
+  "barron_barron": {
+   "slug": "barron_barron",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Barron",
+   "handle": "town-of-barron-barron-county-wisconsin-plat-map",
+   "variant": "68219941388602",
+   "wkid": 7530,
+   "cx": 91056.0,
+   "cy": 32186.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF BARRON"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_barron.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_barron.json"
+  },
+  "barron_bear_lake": {
+   "slug": "barron_bear_lake",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Bear Lake",
+   "handle": "town-of-bear-lake-barron-county-wisconsin-plat-map",
+   "variant": "68219881554234",
+   "wkid": 7530,
+   "cx": 91062.0,
+   "cy": 51410.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF BEAR LAKE"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_bear_lake.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_bear_lake.json"
+  },
+  "barron_cedar_lake": {
+   "slug": "barron_cedar_lake",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Cedar Lake",
+   "handle": "town-of-cedar-lake-barron-county-wisconsin-plat-map",
+   "variant": "68219926577466",
+   "wkid": 7530,
+   "cx": 110312.0,
+   "cy": 51353.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF CEDAR LAKE"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_cedar_lake.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_cedar_lake.json"
+  },
+  "barron_chetek": {
+   "slug": "barron_chetek",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Chetek",
+   "handle": "town-of-chetek-barron-county-wisconsin-plat-map",
+   "variant": "68220047819066",
+   "wkid": 7530,
+   "cx": 110266.0,
+   "cy": 22540.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF CHETEK"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_chetek.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_chetek.json"
+  },
+  "barron_clinton": {
+   "slug": "barron_clinton",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Clinton",
+   "handle": "town-of-clinton-barron-county-wisconsin-plat-map",
+   "variant": "68219851637050",
+   "wkid": 7530,
+   "cx": 81406.0,
+   "cy": 32218.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF CLINTON"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_clinton.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_clinton.json"
+  },
+  "barron_crystal_lake": {
+   "slug": "barron_crystal_lake",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Crystal Lake",
+   "handle": "town-of-crystal-lake-barron-county-wisconsin-plat-map",
+   "variant": "68219892891962",
+   "wkid": 7530,
+   "cx": 71815.0,
+   "cy": 41894.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF CRYSTAL LAKE"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_crystal_lake.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_crystal_lake.json"
+  },
+  "barron_cumberland": {
+   "slug": "barron_cumberland",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Cumberland",
+   "handle": "town-of-cumberland-barron-county-wisconsin-plat-map",
+   "variant": "68219868348730",
+   "wkid": 7530,
+   "cx": 81449.0,
+   "cy": 41838.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF CUMBERLAND"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_cumberland.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_cumberland.json"
+  },
+  "barron_dallas": {
+   "slug": "barron_dallas",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Dallas",
+   "handle": "town-of-dallas-barron-county-wisconsin-plat-map",
+   "variant": "68219881947450",
+   "wkid": 7530,
+   "cx": 90881.0,
+   "cy": 13104.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF DALLAS"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_dallas.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_dallas.json"
+  },
+  "barron_dovre": {
+   "slug": "barron_dovre",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Dovre",
+   "handle": "town-of-dovre-barron-county-wisconsin-plat-map",
+   "variant": "68219899085114",
+   "wkid": 7530,
+   "cx": 110243.0,
+   "cy": 12998.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF DOVRE"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_dovre.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_dovre.json"
+  },
+  "barron_doyle": {
+   "slug": "barron_doyle",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Doyle",
+   "handle": "town-of-doyle-barron-county-wisconsin-plat-map",
+   "variant": "68219866808634",
+   "wkid": 7530,
+   "cx": 110302.0,
+   "cy": 41754.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF DOYLE"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_doyle.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_doyle.json"
+  },
+  "barron_lakeland": {
+   "slug": "barron_lakeland",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Lakeland",
+   "handle": "town-of-lakeland-barron-county-wisconsin-plat-map",
+   "variant": "68219917074746",
+   "wkid": 7530,
+   "cx": 81527.0,
+   "cy": 51478.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF LAKELAND"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_lakeland.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_lakeland.json"
+  },
+  "barron_maple_grove": {
+   "slug": "barron_maple_grove",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Maple Grove",
+   "handle": "town-of-maple-grove-barron-county-wisconsin-plat-map",
+   "variant": "68220004565306",
+   "wkid": 7530,
+   "cx": 90955.0,
+   "cy": 22597.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF MAPLE GROVE"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_maple_grove.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_maple_grove.json"
+  },
+  "barron_maple_plain": {
+   "slug": "barron_maple_plain",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Maple Plain",
+   "handle": "town-of-maple-plain-barron-county-wisconsin-plat-map",
+   "variant": "68219842199866",
+   "wkid": 7530,
+   "cx": 71910.0,
+   "cy": 51490.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF MAPLE PLAIN"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_maple_plain.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_maple_plain.json"
+  },
+  "barron_oak_grove": {
+   "slug": "barron_oak_grove",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Oak Grove",
+   "handle": "town-of-oak-grove-barron-county-wisconsin-plat-map",
+   "variant": "68219851669818",
+   "wkid": 7530,
+   "cx": 100696.0,
+   "cy": 51382.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF OAK GROVE"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_oak_grove.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_oak_grove.json"
+  },
+  "barron_prairie_farm": {
+   "slug": "barron_prairie_farm",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Prairie Farm",
+   "handle": "town-of-prairie-farm-barron-county-wisconsin-plat-map",
+   "variant": "68219914387770",
+   "wkid": 7530,
+   "cx": 81270.0,
+   "cy": 13173.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF PRAIRIE FARM"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_prairie_farm.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_prairie_farm.json"
+  },
+  "barron_prairie_lake": {
+   "slug": "barron_prairie_lake",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Prairie Lake",
+   "handle": "town-of-prairie-lake-barron-county-wisconsin-plat-map",
+   "variant": "68219844264250",
+   "wkid": 7530,
+   "cx": 100593.0,
+   "cy": 22562.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF PRAIRIE LAKE"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_prairie_lake.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_prairie_lake.json"
+  },
+  "barron_rice_lake": {
+   "slug": "barron_rice_lake",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Rice Lake",
+   "handle": "town-of-rice-lake-barron-county-wisconsin-plat-map",
+   "variant": "68219944730938",
+   "wkid": 7530,
+   "cx": 100691.0,
+   "cy": 41793.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF RICE LAKE"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_rice_lake.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_rice_lake.json"
+  },
+  "barron_sioux_creek": {
+   "slug": "barron_sioux_creek",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Sioux Creek",
+   "handle": "town-of-sioux-creek-barron-county-wisconsin-plat-map",
+   "variant": "68219976057146",
+   "wkid": 7530,
+   "cx": 100551.0,
+   "cy": 13049.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF SIOUX CREEK"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_sioux_creek.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_sioux_creek.json"
+  },
+  "barron_stanfold": {
+   "slug": "barron_stanfold",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Stanfold",
+   "handle": "town-of-stanfold-barron-county-wisconsin-plat-map",
+   "variant": "68219856748858",
+   "wkid": 7530,
+   "cx": 91073.0,
+   "cy": 41830.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF STANFOLD"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_stanfold.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_stanfold.json"
+  },
+  "barron_stanley": {
+   "slug": "barron_stanley",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Stanley",
+   "handle": "town-of-stanley-barron-county-wisconsin-plat-map",
+   "variant": "68219845247290",
+   "wkid": 7530,
+   "cx": 100658.0,
+   "cy": 32175.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF STANLEY"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_stanley.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_stanley.json"
+  },
+  "barron_sumner": {
+   "slug": "barron_sumner",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Sumner",
+   "handle": "town-of-sumner-barron-county-wisconsin-plat-map",
+   "variant": "68219862516026",
+   "wkid": 7530,
+   "cx": 110267.0,
+   "cy": 32163.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF SUMNER"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_sumner.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_sumner.json"
+  },
+  "barron_turtle_lake": {
+   "slug": "barron_turtle_lake",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Turtle Lake",
+   "handle": "town-of-turtle-lake-barron-county-wisconsin-plat-map",
+   "variant": "68219873788218",
+   "wkid": 7530,
+   "cx": 71677.0,
+   "cy": 22784.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF TURTLE LAKE"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_turtle_lake.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_turtle_lake.json"
+  },
+  "barron_vance_creek": {
+   "slug": "barron_vance_creek",
+   "county": "barron",
+   "kind": "town",
+   "title": "Town of Vance Creek",
+   "handle": "town-of-vance-creek-barron-county-wisconsin-plat-map",
+   "variant": "68219866710330",
+   "wkid": 7530,
+   "cx": 71645.0,
+   "cy": 13212.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF VANCE CREEK"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/barron_vance_creek.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/barron_vance_creek.json"
+  },
+  "polk_lorain": {
+   "slug": "polk_lorain",
+   "county": "polk",
+   "kind": "town",
+   "title": "Town of Lorain",
+   "handle": "town-of-lorain-polk-county-wisconsin-plat-map",
+   "variant": "68219863761210",
+   "wkid": 7566,
+   "cx": 171730.0,
+   "cy": 113643.6,
+   "scale": 18000,
+   "page_w_in": 36,
+   "page_h_in": 24,
+   "places": [
+    "TOWN OF LORAIN"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/polk_lorain.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/polk_lorain.json"
+  },
+  "sauk_bear_creek_p": {
+   "slug": "sauk_bear_creek_p",
+   "county": "sauk",
+   "kind": "town",
+   "title": "Town of Bear Creek",
+   "handle": "town-of-bear-creek-sauk-county-wisconsin-plat-map",
+   "variant": "68219862483258",
+   "wkid": 7572,
+   "cx": 164262.0,
+   "cy": 54270.75,
+   "scale": 21120,
+   "page_w_in": 24,
+   "page_h_in": 36,
+   "places": [
+    "TOWN OF BEAR CREEK"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/sauk_bear_creek_p.jpg",
+   "img_w": 1600,
+   "img_h": 2400,
+   "named": "data/named/sauk_bear_creek_p.json"
+  },
+  "sauk_franklin_p": {
+   "slug": "sauk_franklin_p",
+   "county": "sauk",
+   "kind": "town",
+   "title": "Town of Franklin",
+   "handle": "town-of-franklin-sauk-county-wisconsin-plat-map",
+   "variant": "68219870118202",
+   "wkid": 7572,
+   "cx": 172291.0,
+   "cy": 54250.75,
+   "scale": 21120,
+   "page_w_in": 24,
+   "page_h_in": 36,
+   "places": [
+    "TOWN OF FRANKLIN",
+    "VILLAGE OF PLAIN"
+   ],
+   "holding_min_acres": 10,
+   "img": "img/sauk_franklin_p.jpg",
+   "img_w": 1600,
+   "img_h": 2400,
+   "named": "data/named/sauk_franklin_p.json"
   },
   "sauk_spring_green": {
    "slug": "sauk_spring_green",
@@ -54,7 +2874,8 @@
    "holding_min_acres": 10,
    "img": "img/sauk_spring_green.jpg",
    "img_w": 2400,
-   "img_h": 1600
+   "img_h": 1600,
+   "named": "data/named/sauk_spring_green.json"
   },
   "sauk_troy": {
    "slug": "sauk_troy",
@@ -75,61 +2896,110 @@
    "holding_min_acres": 10,
    "img": "img/sauk_troy.jpg",
    "img_w": 2400,
-   "img_h": 1600
+   "img_h": 1600,
+   "named": "data/named/sauk_troy.json"
   },
-  "sauk_franklin": {
-   "slug": "sauk_franklin",
-   "county": "sauk",
+  "vilas_lac_du_flambeau": {
+   "slug": "vilas_lac_du_flambeau",
+   "county": "vilas",
    "kind": "town",
-   "title": "Town of Franklin",
-   "handle": "town-of-franklin-sauk-county-wisconsin-plat-map",
-   "variant": "68219870118202",
-   "wkid": 7572,
-   "cx": 170181.6,
-   "cy": 54249.6,
-   "scale": 30000,
+   "title": "Town of Lac du Flambeau",
+   "handle": "town-of-lac-du-flambeau-vilas-county-wisconsin-plat-map",
+   "variant": "68219842232634",
+   "wkid": 7579,
+   "cx": 97464.8,
+   "cy": 39922.8,
+   "scale": 40000,
    "page_w_in": 36,
    "page_h_in": 24,
    "places": [
-    "TOWN OF FRANKLIN",
-    "VILLAGE OF PLAIN"
+    "TOWN OF LAC DU FLAMBEAU"
    ],
    "holding_min_acres": 10,
-   "img": "img/sauk_franklin.jpg",
+   "img": "img/vilas_lac_du_flambeau.jpg",
    "img_w": 2400,
-   "img_h": 1600
+   "img_h": 1600,
+   "named": "data/named/vilas_lac_du_flambeau.json"
   },
-  "sauk_bear_creek": {
-   "slug": "sauk_bear_creek",
-   "county": "sauk",
+  "vilas_little_bass": {
+   "slug": "vilas_little_bass",
+   "county": "vilas",
    "kind": "town",
-   "title": "Town of Bear Creek",
-   "handle": "town-of-bear-creek-sauk-county-wisconsin-plat-map",
-   "variant": "68219862483258",
-   "wkid": 7572,
-   "cx": 162151.6,
-   "cy": 54269.6,
-   "scale": 30000,
+   "title": "Little Bass Lake",
+   "handle": "little-bass-lake-vilas-county-wisconsin-plat-map",
+   "variant": "68392956264762",
+   "wkid": 7579,
+   "cx": 132854.4,
+   "cy": 36281.4,
+   "scale": 20000,
    "page_w_in": 36,
    "page_h_in": 24,
+   "places": [],
+   "holding_min_acres": 10,
+   "img": "img/vilas_little_bass.jpg",
+   "img_w": 2400,
+   "img_h": 1600,
+   "named": "data/named/vilas_little_bass.json",
+   "cover_box": [
+    128992,
+    30567,
+    141616.8,
+    41995.8
+   ],
+   "featured": [
+    {
+     "pids": [
+      "24-697-06",
+      "24-699-04",
+      "24-699-05",
+      "24-699-06"
+     ],
+     "label": "HUNTER CONNORS-HERM"
+    },
+    {
+     "pids": [
+      "24-699-07",
+      "24-699-08"
+     ],
+     "label": "MICHAEL G CONNORS"
+    },
+    {
+     "pids": [
+      "24-697-02",
+      "24-697-03"
+     ],
+     "label": "DUSTIN T CONNORS"
+    }
+   ]
+  },
+  "washburn_birchwood": {
+   "slug": "washburn_birchwood",
+   "county": "washburn",
+   "kind": "town",
+   "title": "Town of Birchwood",
+   "handle": "town-of-birchwood-washburn-county-wisconsin-plat-map",
+   "variant": "68294356533562",
+   "wkid": 7581,
+   "cx": 246316.0,
+   "cy": 162192.0,
+   "scale": 25000,
+   "page_w_in": 24,
+   "page_h_in": 36,
    "places": [
-    "TOWN OF BEAR CREEK"
+    "TOWN OF BIRCHWOOD",
+    "VILLAGE OF BIRCHWOOD"
    ],
    "holding_min_acres": 10,
-   "img": "img/sauk_bear_creek.jpg",
-   "img_w": 2400,
-   "img_h": 1600
-  }
- },
- "site": {
-  "store_url": "https://bluebasincartography.com",
-  "geocoder_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",
-  "parcel_query_url": "https://services3.arcgis.com/n6uYoouQZW75n5WI/arcgis/rest/services/Wisconsin_Statewide_Parcels_DB/FeatureServer/0/query",
-  "nearest_parcel_max_m": 300,
-  "max_results": 12,
-  "request": {
-   "email": "mason@bluebasincartography.com",
-   "custom_variant": null
+   "img": "img/washburn_birchwood.jpg",
+   "img_w": 1600,
+   "img_h": 2400,
+   "named": "data/named/washburn_birchwood.json",
+   "featured": [
+    {
+     "own": "THOMAS L PORTER",
+     "label": "THOMAS L PORTER, SUSAN J PORTER"
+    }
+   ]
   }
  }
 }
