@@ -123,6 +123,7 @@ async function geocode(raw){
     const u = new URL(CFG.site.geocoder_url);
     u.searchParams.set("SingleLine", `${raw}${k ? ", " + CFG.counties[k].name + " County" : ""}, WI`);
     u.searchParams.set("outSR", "4326"); u.searchParams.set("maxLocations", "1"); u.searchParams.set("f", "json");
+    if (CFG.site.geocoder_token) u.searchParams.set("token", CFG.site.geocoder_token);
     const d = await (await fetch(u)).json(); const c = d.candidates?.[0];
     if (!c || c.score < 85 || !/Wisconsin|, WI/.test(c.address)) return null;
     const {x, y} = c.location;
