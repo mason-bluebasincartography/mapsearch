@@ -11,14 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* matches the bluebasincartography.com theme: Inter body, Archivo 600 headings, brown ink on sand, slate buttons, square corners */
-:root{color-scheme:light;--bg:#E8DFCD;--card:#F0EADF;--ink:#54401C;--text:rgba(84,64,28,.75);--mute:rgba(84,64,28,.6);--line:rgba(84,64,28,.25);--btn:#53646E;--btn-ink:#F0EADF;--paper:#F4EEDD}
+:root{color-scheme:light;--bg:#E8DFCD;--card:#F0EADF;--ink:#54401C;--text:rgba(84,64,28,.75);--mute:rgba(84,64,28,.6);--line:rgba(84,64,28,.25);--btn:#53646E;--btn-ink:#F0EADF;--paper:#F4EEDD;--tint:#DED3BC}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.8 Inter,sans-serif;letter-spacing:.6px;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,sans-serif;font-weight:600;color:var(--ink);line-height:1.3;letter-spacing:.6px;margin:0}
 a{color:var(--ink)}
 main{max-width:760px;margin:0 auto;padding:0 18px 48px}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:0 30px;border:0;border-radius:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--btn);color:var(--btn);cursor:pointer;text-decoration:none;font-size:15px;letter-spacing:1px;line-height:1.2}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:0 30px;border:0;border-radius:0;background:transparent;box-shadow:inset 0 0 0 1px var(--btn);color:var(--btn);cursor:pointer;text-decoration:none;font-size:15px;letter-spacing:1px;line-height:1.2}
 .btn.primary{background:var(--btn);box-shadow:none;color:var(--btn-ink)}
 .btn:hover{box-shadow:inset 0 0 0 2px var(--btn)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -92,27 +92,27 @@ select{appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xml
 #detail .sub{margin:6px 0 18px;font-size:15px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .tabs button{flex:none;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);cursor:pointer;font-size:14px;letter-spacing:1px}
-.tabs button[aria-selected=true]{border-color:var(--ink);background:var(--card)}
-figure{margin:10px 0 0;background:var(--card);overflow:hidden}
-canvas{display:block;width:100%;height:auto;background:var(--paper)}
+.tabs button[aria-selected=true]{border-color:var(--ink);background:var(--tint)}
+figure{margin:10px 0 0;border:1px solid var(--line);overflow:hidden}
+canvas{display:block;width:100%;height:auto;background:var(--tint)}
 figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;font-size:13px;letter-spacing:.4px;color:var(--text)}
 figcaption button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline}
 .sheets{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
-.sheets li{background:var(--card);padding:18px}
+.sheets li{border:1px solid var(--line);padding:18px}
 .sheets h3{font-size:18px}
 .sheets p{margin:4px 0 14px;font-size:15px}
 .sheets .acts{display:flex;gap:10px;flex-wrap:wrap}
 .sheets .acts .btn{padding:0 20px}
 .named-yes{color:var(--ink);font-weight:500}
 .btn.big{display:flex;width:100%;min-height:56px;font-size:16px;letter-spacing:1px}
-.askbox{background:var(--card);padding:16px 18px 18px;margin:0 0 18px}
+.askbox{border:1px solid var(--ink);padding:16px 18px 18px;margin:0 0 18px}
 .askbox p{margin:0 0 12px;font-size:15px;color:var(--ink)}
 #detail > .btn.big{margin-top:6px}
 </style>
 <section id="detail" hidden aria-live="polite"></section>
 
 <style>
-#request{margin-top:30px;padding:20px;background:var(--card)}
+#request{margin-top:30px;padding:20px;border:1px solid var(--line)}
 #request h2{font-size:24px}
 #request > p{font-size:15px;margin:6px 0 0}
 #request form{display:grid;gap:14px;margin-top:14px}

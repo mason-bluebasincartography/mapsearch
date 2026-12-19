@@ -246,7 +246,7 @@ function draw(){
   };
   if (imgs[sel]?.complete) return go(imgs[sel]);
   const im = imgs[sel] = new Image(); im.onload = () => go(im); im.src = s.img;
-  ctx.fillStyle = "#F4EEDD"; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = "#DED3BC"; ctx.fillRect(0, 0, cv.width, cv.height);
 }
 
 // ---------- no match and requests
