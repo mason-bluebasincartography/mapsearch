@@ -301,7 +301,7 @@ $("reqForm").addEventListener("submit", e => {
   if ($("request").classList.contains("order")){
     if (!$("rPrint").value.trim()) return fail("Tell us the name to print.");
     const props = {"properties[Name to print]": $("rPrint").value.trim(), "properties[Land]": $("rLand").value.trim(), "properties[County]": county,
-      "properties[Notes]": $("rNotes").value.trim(), "properties[_finder_parcel]": CUR ? CUR.rows.map(r => r.PARCELID).slice(0, 8).join(", ") : ""};
+      "properties[Notes]": $("rNotes").value.trim(), "properties[_finder_parcel]": CUR ? CUR.rows.map(r => r.PARCELID).slice(0, 8).join(", ") : "", "properties[_finder_sheet]": sel || ""};
     const u = storeLink("/cart/add", Object.assign({id: rq.custom_variants[$("rPaper").value], quantity: 1}, props));
     track("request_submit", {kind: "name", channel: "cart", paper: $("rPaper").value});
     out.hidden = false; out.textContent = "Taking you to the cart.";
