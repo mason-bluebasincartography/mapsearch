@@ -343,5 +343,11 @@ S.places.forEach(mount); number();
 document.fonts && document.fonts.ready.then(fitTitle);
 let lastW = 0;
 new ResizeObserver(() => { const w = $("sheetBox").clientWidth; if (w !== lastW){ lastW = w; layout(); } }).observe($("sheetBox"));
+// Late fonts can change the furniture around the map, so keep the canvas matched to its box.
+new ResizeObserver(() => {
+  const box = $("map"), c = map.getCanvas();
+  if (Math.abs(c.clientHeight - box.clientHeight) < 1 && Math.abs(c.clientWidth - box.clientWidth) < 1) return;
+  settling++; map.resize(); settling--; place(); fitTitle();
+}).observe($("map"));
 if (EMBED) new ResizeObserver(() => post({type: "bbc-custom-height", h: Math.ceil(document.body.getBoundingClientRect().height)})).observe(document.body);
 })();
