@@ -1,5 +1,8 @@
+// Spreads a style's tint colors evenly between two elevations in meters.
+const bbcTints = (colors, lo, hi) => ["interpolate", ["linear"], ["elevation"], ...colors.flatMap((c, i) => [lo + (hi - lo) * i / (colors.length - 1), c])];
+
 // Turns one Blue Basin style from config.json into a MapLibre style (OpenMapTiles schema).
-function bbcStyle(s, cfg, base){
+function bbcStyle(s, cfg, base, relief){
   const name = ["coalesce", ["get", "name:latin"], ["get", "name"]];
   const by = (...st) => ["interpolate", ["exponential", 1.5], ["zoom"], ...st];
   const inClass = (...c) => ["in", ["get", "class"], ["literal", c]];
@@ -7,7 +10,7 @@ function bbcStyle(s, cfg, base){
   const add = l => L.push(Object.assign({source: "omt"}, l));
   const fill = (id, layer, filter, color, op) => color && add({id, type: "fill", "source-layer": layer, filter, paint: {"fill-color": color, "fill-opacity": op == null ? 1 : op, "fill-antialias": false}});
 
-  if (s.tints) L.push({id: "tints", type: "color-relief", source: "dem", paint: {"color-relief-color": ["interpolate", ["linear"], ["elevation"], ...s.tints.flat()]}});
+  if (s.tints) L.push({id: "tints", type: "color-relief", source: "dem", paint: {"color-relief-color": bbcTints(s.tints, ...(relief || [0, 3000]))}});
   fill("farm", "landcover", inClass("farmland"), s.farm);
   fill("park", "landcover", inClass("grass"), s.park, .7);
   fill("sand", "landcover", inClass("sand"), s.sand);
