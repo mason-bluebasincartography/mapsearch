@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom map builder, Blue Basin Cartography</title>
+<meta name="description" content="Pick a Blue Basin map style, frame any place, add a title and up to five marked places, and send us the design.">
+<link rel="icon" href="data:,">
+<base target="_top">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Barlow+Semi+Condensed:wght@500;600&family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="vendor/maplibre-gl.css" rel="stylesheet">
+<link href="builder.css" rel="stylesheet">
+<script>if (window.parent !== window) document.documentElement.classList.add('embedded');</script>
+</head>
+<body>
+<header>
+  <div class="mark">Blue Basin Cartography</div>
+  <h1>Lay out your map</h1>
+</header>
+<main id="app">
+  <form id="controls" autocomplete="off">
+    <fieldset>
+      <legend>Style</legend>
+      <div id="styles" class="styles"></div>
+    </fieldset>
+    <div class="group">
+      <label for="q">Place</label>
+      <div class="row">
+        <input id="q" type="search" placeholder="Town, lake, or address" enterkeyhint="search">
+        <button class="btn" type="button" id="find">Find</button>
+      </div>
+      <p id="status" class="hint" role="status" aria-live="polite"></p>
+      <ul id="hits" aria-label="Other matches"></ul>
+    </div>
+    <div class="pair">
+      <fieldset><legend>Size, in inches</legend><div id="sizes" class="seg"></div></fieldset>
+      <fieldset><legend>Orientation</legend><div id="orients" class="seg"></div></fieldset>
+    </div>
+    <div class="group">
+      <label for="title">Title</label>
+      <input id="title" maxlength="48" placeholder="Little Bass Lake">
+    </div>
+    <div class="group">
+      <label for="subtitle">Second line</label>
+      <input id="subtitle" maxlength="70" placeholder="Vilas County, Wisconsin">
+    </div>
+    <div class="group">
+      <span class="label" id="placesLabel">Marked places</span>
+      <ol id="places" aria-labelledby="placesLabel"></ol>
+      <button class="btn" type="button" id="add">Mark a place</button>
+      <p class="hint">The marker lands in the center. Drag it into position.</p>
+    </div>
+  </form>
+  <section id="preview" aria-label="Map preview">
+    <div id="sheetBox">
+      <div id="sheet">
+        <div id="mapWrap"><div id="map"></div></div>
+        <div id="block">
+          <div class="t" id="bTitle"></div>
+          <div class="s" id="bSub"></div>
+          <div class="c" id="bScale"></div>
+        </div>
+      </div>
+    </div>
+    <p id="readout" class="hint"></p>
+    <p class="hint">A quick preview of the style and framing. The finished map is drawn from better data, with more detail and more names than you see here.</p>
+  </section>
+  <section id="finish">
+    <div class="actions">
+      <button class="btn primary" type="button" id="use">Use this layout</button>
+      <button class="btn" type="button" id="copy">Copy a link to it</button>
+    </div>
+    <p id="done" class="hint" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="style.js"></script>
+<script src="builder.js"></script>
+</body>
+</html>

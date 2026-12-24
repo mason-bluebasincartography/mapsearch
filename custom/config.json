@@ -1,0 +1,49 @@
+{
+  "store_url": "https://bluebasincartography.com",
+  "builder_url": "https://mason-bluebasincartography.github.io/mapsearch/custom/",
+  "email": "mason@bluebasincartography.com",
+  "tiles": "https://tiles.openfreemap.org/planet",
+  "terrain": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+  "geocoder": "https://nominatim.openstreetmap.org/search",
+  "max_places": 5,
+  "start": { "style": "plat", "size": "24x36", "orientation": "landscape", "center": [-89.518, 45.925], "scale": 90000, "title": "", "subtitle": "" },
+  "sizes": {
+    "24x36": { "label": "24 by 36", "inches": [24, 36] },
+    "18x24": { "label": "18 by 24", "inches": [18, 24] }
+  },
+  "styles": {
+    "plat": {
+      "label": "Plat map", "note": "After the old plat books", "img": "img/plat.jpg",
+      "paper": "#F4EEDD", "ink": "#3A2E22", "accent": "#963426", "font": "EB Garamond Medium", "italic": "EB Garamond Italic", "title_font": "garamond",
+      "land": "#F6F0DD", "wood": "#C0C3A0", "farm": "#F1EAD0", "town": "#E9DDC2", "park": "#CFCFB0", "wet": "#D6DAC2", "sand": "#EFE3C0",
+      "water": "#D2DCD6", "shore": "#8FA5A6", "waterlines": 3, "stream": "#8FA5A6", "water_text": "#5F7F88",
+      "road_major": "#A0522D", "road_minor": "#A88072", "road_case": "#F6F0DD", "major_w": 1.0, "minor_w": 0.6, "rail": "#6B5A48", "border": "#5B4A37",
+      "building": "#B9A98C", "shade": 0.22, "shadow": "#6B5A3C", "light": "#FFFDF2"
+    },
+    "touring": {
+      "label": "Touring sheet", "note": "Back roads over shaded relief", "img": "img/touring.jpg",
+      "paper": "#FAF7F0", "ink": "#2B2B2B", "accent": "#C8372D", "font": "EB Garamond Medium", "italic": "EB Garamond Italic", "title_font": "garamond",
+      "land": "#FDFCF9", "wood": "#DDE3CC", "farm": "#FBF9F1", "town": "#E8D9C6", "park": "#D5DFC2", "wet": "#DCE8DC", "sand": "#F2E7CB",
+      "water": "#CFE6F0", "shore": "#5F9BBB", "waterlines": 4, "stream": "#6FA8C6", "water_text": "#4C93B9",
+      "road_major": "#CC3B2F", "road_minor": "#7B746B", "road_case": "#FFFFFF", "major_w": 1.5, "minor_w": 0.6, "rail": "#444444", "border": "#8A6A93",
+      "building": "#B79F86", "shade": 0.5, "shadow": "#57504A", "light": "#FFFFFF"
+    },
+    "atlas": {
+      "label": "Atlas plate", "note": "Terrain in tints of red", "img": "img/atlas.jpg",
+      "paper": "#F7F1E6", "ink": "#2A2422", "accent": "#C2202E", "font": "Barlow Semi Condensed Medium", "italic": "Barlow Semi Condensed Medium", "title_font": "barlow",
+      "land": "#E6C09F", "town": "#DE9C84", "sand": "#EBD0AE",
+      "tints": [[-50, "#E9CBA8"], [100, "#E7C3A0"], [300, "#E2B592"], [600, "#DDA686"], [1000, "#D79A7E"], [1600, "#D08C76"], [2100, "#C4736C"], [2600, "#B45C61"], [3200, "#9F4957"], [4500, "#7E3548"]],
+      "water": "#8CC4CA", "water_deep": "#4F93AC", "shore": "#2F7D96", "waterlines": 0, "stream": "#3F8CA6", "water_text": "#23687F",
+      "road_major": "#C2202E", "road_minor": "#CB4A48", "road_case": "", "major_w": 1.3, "minor_w": 0.45, "rail": "#5A4A46", "border": "#7D3C79",
+      "building": "#C4736C", "shade": 0.45, "shadow": "#5E2A2C", "light": "#FFE9D2"
+    },
+    "driftless": {
+      "label": "Driftless", "note": "Hill country in paper tones", "img": "img/driftless.jpg",
+      "paper": "#EADFC0", "ink": "#3B3222", "accent": "#8C5A2B", "font": "EB Garamond Medium", "italic": "EB Garamond Italic", "title_font": "archivo",
+      "land": "#D9C795", "wood": "#8F8E5C", "farm": "#DCCB9B", "town": "#CDB489", "park": "#ABA873", "wet": "#B9B98C", "sand": "#E5D6A8",
+      "water": "#B4CBD3", "shore": "#4A4A3E", "waterlines": 0, "stream": "#7E9DA6", "water_text": "#3D5E7D",
+      "road_major": "#9A6A3E", "road_minor": "#AD8757", "road_case": "", "major_w": 1.2, "minor_w": 0.6, "rail": "#5B4A32", "border": "#6B5A3C",
+      "building": "#A98C5E", "shade": 0.65, "shadow": "#3E3A1E", "light": "#F3E6BC"
+    }
+  }
+}
