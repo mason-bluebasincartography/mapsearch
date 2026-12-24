@@ -10,10 +10,10 @@
     "style": "plat",
     "size": "24x36",
     "orientation": "landscape",
-    "center": [-89.518, 45.925],
+    "center": [-89.4765, 45.9514],
     "scale": 40000,
-    "title": "",
-    "subtitle": ""
+    "title": "Little Bass Lake",
+    "subtitle": "Town of St. Germain, Vilas County, Wisconsin"
   },
   "sizes": {
     "24x36": {
@@ -35,7 +35,6 @@
       "accent": "#963426",
       "font": "EB Garamond Medium",
       "italic": "EB Garamond Italic",
-      "title_font": "garamond",
       "land": "#F6F0DD",
       "wood": "#C0C3A0",
       "farm": "#F1EAD0",
@@ -63,18 +62,18 @@
         "min": 15000,
         "max": 60000,
         "open": 40000
-      }
+      },
+      "layout": "plat"
     },
     "touring": {
       "label": "Touring sheet",
       "note": "Back roads over shaded relief",
       "img": "img/touring.jpg",
-      "paper": "#FAF7F0",
+      "paper": "#F4EEDD",
       "ink": "#2B2B2B",
       "accent": "#C8372D",
       "font": "EB Garamond Medium",
       "italic": "EB Garamond Italic",
-      "title_font": "garamond",
       "land": "#FDFCF9",
       "wood": "#DDE3CC",
       "farm": "#FBF9F1",
@@ -102,22 +101,22 @@
         "min": 100000,
         "max": 250000,
         "open": 145000
-      }
+      },
+      "layout": "touring"
     },
     "atlas": {
       "label": "Atlas plate",
       "note": "Terrain in tints of red",
       "img": "img/atlas.jpg",
-      "paper": "#F7F1E6",
+      "paper": "#F1EACF",
       "ink": "#2A2422",
       "accent": "#C2202E",
       "font": "Barlow Semi Condensed Medium",
       "italic": "Barlow Semi Condensed Medium",
-      "title_font": "barlow",
       "land": "#E6C09F",
       "town": "#DE9C84",
       "sand": "#EBD0AE",
-      "tints": ["#E9CBA8", "#E7C3A0", "#E2B592", "#DDA686", "#D79A7E", "#D08C76", "#C4736C", "#B45C61", "#9F4957", "#7E3548"],
+      "tints": ["#BFD6B4", "#DFE0B6", "#EBD9AE", "#E9C79F", "#E0AC88", "#D59478", "#C87A6E", "#B66064", "#A14C59", "#85394B"],
       "water": "#8CC4CA",
       "water_deep": "#4F93AC",
       "shore": "#2F7D96",
@@ -139,7 +138,9 @@
         "min": 75000,
         "max": 300000,
         "open": 200000
-      }
+      },
+      "layout": "atlas",
+      "wood": ""
     },
     "driftless": {
       "label": "Driftless",
@@ -150,7 +151,6 @@
       "accent": "#8C5A2B",
       "font": "EB Garamond Medium",
       "italic": "EB Garamond Italic",
-      "title_font": "archivo",
       "land": "#D9C795",
       "wood": "#8F8E5C",
       "farm": "#DCCB9B",
@@ -178,7 +178,8 @@
         "min": 20000,
         "max": 80000,
         "open": 60000
-      }
+      },
+      "layout": "driftless"
     }
   },
   "plat_search": "https://bluebasincartography.com/pages/find-your-land"

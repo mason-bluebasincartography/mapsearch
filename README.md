@@ -20,6 +20,7 @@ Lays out a custom map request: style, place, size, orientation, title, and up to
 - `config.json`: styles (colors, fonts, terrain tints), print sizes, tile and search services, starting view. Change a style here, not in code.
 - `scales` in each style sets the closest, widest, and opening scale. Atlas tints stretch between the low and high ground in view.
 - `wisconsin.json`: simplified state outline (us-atlas), used to point plat visitors to the plat search.
+- `furniture.js`: the sheet around the map, one layout per style, after the printed sheets (plat panel, touring header and foot, atlas frame with cross section, Driftless corner lettering).
 - `style.js`: turns a style from the config into a MapLibre style. `builder.js`: the page.
 - `glyphs/`: EB Garamond and Barlow Semi Condensed map labels, Latin only, made with fontnik (SIL Open Font License).
 - `vendor/`: MapLibre GL JS 5.24.2.

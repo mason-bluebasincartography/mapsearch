@@ -9,7 +9,7 @@
 <base target="_top">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Barlow+Semi+Condensed:wght@500;600&family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Archivo:wght@600&family=Barlow+Semi+Condensed:wght@500;600&family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link href="vendor/maplibre-gl.css" rel="stylesheet">
 <link href="builder.css" rel="stylesheet">
 <script>if (window.parent !== window) document.documentElement.classList.add('embedded');</script>
@@ -56,18 +56,17 @@
   <section id="preview" aria-label="Map preview">
     <div id="sheetBox">
       <div id="sheet">
-        <div id="mapWrap"><div id="map"></div></div>
-        <div id="block">
-          <div class="t" id="bTitle"></div>
-          <div class="s" id="bSub"></div>
-          <div class="c" id="bScale"></div>
-        </div>
+        <div class="f-top" aria-hidden="true"></div>
+        <div class="f-side" aria-hidden="true"></div>
+        <div id="mapWrap"><div class="grid" aria-hidden="true"></div><div id="map"></div><div class="f-over" aria-hidden="true"></div></div>
+        <div class="f-foot" aria-hidden="true"></div>
       </div>
     </div>
+    <p class="credit">Preview data: <a href="https://openfreemap.org">OpenFreeMap</a> <a href="https://www.openmaptiles.org/">&copy; OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>.</p>
     <p id="readout" class="hint"></p>
     <p id="range" class="hint"></p>
     <div id="plat" class="note" hidden></div>
-    <p class="hint">A quick preview of the style and framing. The finished map is drawn from better data, with more detail and more names than you see here.</p>
+    <p class="hint">A quick preview of the style and framing. The finished map is drawn from better data, with more names and detail, and we fill in the panels with you.</p>
   </section>
   <section id="finish">
     <div class="actions">
@@ -79,6 +78,7 @@
 </main>
 <script src="vendor/maplibre-gl.js"></script>
 <script src="style.js"></script>
+<script src="furniture.js"></script>
 <script src="builder.js"></script>
 </body>
 </html>

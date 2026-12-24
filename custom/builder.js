@@ -54,7 +54,7 @@ radios($("styles"), "style", Object.entries(CFG.styles).map(([k, v]) => [k, s =>
   const b = document.createElement("b"); b.textContent = v.label;
   const n = document.createElement("small"); n.textContent = v.note;
   s.append(img, b, n);
-}]), () => { if (!inScale(S.scale)) S.scale = CFG.styles[S.style].scales.open; applyStyle(); place(); track("style", {style: S.style}); });
+}]), () => { if (!inScale(S.scale)) S.scale = CFG.styles[S.style].scales.open; applyStyle(); layout(); track("style", {style: S.style}); });
 radios($("sizes"), "size", Object.entries(CFG.sizes).map(([k, v]) => [k, word(v.label)]), () => layout());
 radios($("orients"), "orientation", [["portrait", word("Portrait")], ["landscape", word("Landscape")]], () => layout());
 $("controls").addEventListener("submit", e => e.preventDefault());
@@ -62,7 +62,7 @@ $("controls").addEventListener("submit", e => e.preventDefault());
 // ---------- map
 const sheet = $("sheet");
 const map = new maplibregl.Map({container: "map", style: bbcStyle(CFG.styles[S.style], CFG, BASE), center: S.center, zoom: 9, 
-  pitchWithRotate: false, dragRotate: false, touchPitch: false, cooperativeGestures: true, trackResize: false, attributionControl: {compact: true}});
+  pitchWithRotate: false, dragRotate: false, touchPitch: false, cooperativeGestures: true, trackResize: false, attributionControl: false});
 map.touchZoomRotate.disableRotation();
 map.keyboard.disableRotation();
 map.addControl(new maplibregl.NavigationControl({showCompass: false}), "top-right");
@@ -96,15 +96,16 @@ function layout(){
   sheet.style.width = Math.floor(w * k) + "px";
   sheet.style.height = Math.floor(h * k) + "px";
   sheet.style.setProperty("--u", Math.min(w, h) * k / 100 + "px");
+  sheet.dataset.small = Math.min(w, h) * k < 330;
+  dropInset();
+  bbcFurniture.draw(sheet, S.style, CFG.styles[S.style], w > h);
   settling++; map.resize(); settling--;
-  place(); fitTitle();
+  place(); fitTitle(); drawRelief(); addInset();
 }
 function applyStyle(){
   const s = CFG.styles[S.style];
-  sheet.dataset.font = s.title_font;
   sheet.style.setProperty("--paper", s.paper); sheet.style.setProperty("--sink", s.ink); sheet.style.setProperty("--accent", s.accent);
   map.setStyle(bbcStyle(s, CFG, BASE, reliefRange), {diff: false});
-  fitTitle();
 }
 const nice = n => { const p = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1) / 2; return (Math.round(n / p) * p).toLocaleString("en-US"); };
 const mi = m => { const v = m / 1609.344; return v < 10 ? v.toFixed(1) : String(Math.round(v)); };
@@ -118,7 +119,13 @@ function readout(){
   const s = CFG.styles[S.style], f = n => "1:" + n.toLocaleString("en-US");
   $("range").textContent = `We draw the ${s.label.toLowerCase()} style between ${f(s.scales.min)} and ${f(s.scales.max)}, so the zoom stops there.`;
   platNote();
-  $("bScale").textContent = `Scale 1:${nice(S.scale)}`;
+  put("scale", "1:" + nice(S.scale));
+  put("ratio", (63360 / S.scale).toFixed(2) + " inches to one mile, or 1:" + nice(S.scale));
+  put("insetScale", "The center of the map, near 1:" + nice(S.scale / 5));
+  const dms = (v, a, b) => { const t = Math.round(Math.abs(v) * 3600); return `${Math.floor(t / 3600)}\u00B0 ${Math.floor(t / 60) % 60}' ${t % 60}" ${v < 0 ? b : a}`; };
+  put("coords", dms(S.center[1], "N", "S") + "  " + dms(S.center[0], "E", "W"));
+  const barAt = sheet.querySelector('[data-f="bar"]');
+  if (barAt) barAt.innerHTML = bbcFurniture.bar(w / $("map").clientWidth, sheet.clientWidth * (S.style === "plat" ? .11 : .2));
 }
 map.on("moveend", () => {
   if (settling) return;
@@ -129,7 +136,7 @@ map.on("moveend", () => {
 });
 
 // ---------- atlas tints follow the high and low ground in view
-let reliefRange = null, reliefRun = 0, reliefTimer = 0;
+let profile = [], reliefRange = null, reliefRun = 0, reliefTimer = 0;
 function relief(){
   if (!CFG.styles[S.style].tints) return;
   clearTimeout(reliefTimer); reliefTimer = setTimeout(sampleRelief, 250);
@@ -138,7 +145,7 @@ async function sampleRelief(){
   const run = ++reliefRun, b = map.getBounds();
   const z = clamp(Math.floor(map.getZoom()), 0, 12), n = 2 ** z;
   const X = lng => (lng + 180) / 360 * n, Y = lat => (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n;
-  const x0 = X(b.getWest()), x1 = X(b.getEast()), y0 = Y(b.getNorth()), y1 = Y(b.getSouth()), vals = [], jobs = [];
+  const x0 = X(b.getWest()), x1 = X(b.getEast()), y0 = Y(b.getNorth()), y1 = Y(b.getSouth()), yc = Y(map.getCenter().lat), vals = [], line = [], jobs = [];
   for (let x = Math.floor(x0); x <= Math.floor(x1); x++) for (let y = Math.max(0, Math.floor(y0)); y <= Math.min(n - 1, Math.floor(y1)); y++) jobs.push((async () => {
     const r = await fetch(CFG.terrain.replace("{z}", z).replace("{x}", ((x % n) + n) % n).replace("{y}", y));
     if (!r.ok) return;
@@ -146,6 +153,10 @@ async function sampleRelief(){
     const c = document.createElement("canvas"); c.width = c.height = 256;
     const g = c.getContext("2d", {willReadFrequently: true}); g.drawImage(img, 0, 0);
     const d = g.getImageData(0, 0, 256, 256).data;
+    if (y === Math.floor(yc)) for (let px = 0; px < 256; px++){
+      const tx = x + px / 256, i = (Math.floor((yc - y) * 256) * 256 + px) * 4;
+      if (tx >= x0 && tx <= x1) line.push([(tx - x0) / (x1 - x0), d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768]);
+    }
     for (let py = 2; py < 256; py += 5) for (let px = 2; px < 256; px += 5){
       const tx = x + px / 256, ty = y + py / 256;
       if (tx < x0 || tx > x1 || ty < y0 || ty > y1) continue;
@@ -158,9 +169,19 @@ async function sampleRelief(){
   vals.sort((p, q) => p - q);
   let lo = vals[Math.floor(vals.length * .02)], hi = vals[Math.floor(vals.length * .98)];
   if (hi - lo < 120) hi = lo + 120; // flat country stays calm
-  reliefRange = [lo, hi];
+  reliefRange = [lo, hi]; profile = line.sort((p, q) => p[0] - q[0]); drawRelief();
   const set = () => { if (map.getLayer("tints")) map.setPaintProperty("tints", "color-relief-color", bbcTints(CFG.styles[S.style].tints, lo, hi)); };
   if (map.isStyleLoaded()) set(); else map.once("idle", set);
+}
+
+function drawRelief(){
+  const svg = sheet.querySelector('[data-f="profile"]');
+  if (!svg || !reliefRange) return;
+  const [lo, hi] = reliefRange, ft = m => (Math.round(m * 3.28084 / 50) * 50).toLocaleString("en-US"), colors = CFG.styles[S.style].tints;
+  put("lo", ft(lo)); put("hi", ft(hi));
+  if (profile.length < 2) return;
+  const y = e => clamp(112 - (e - lo) / (hi - lo) * 92, 2, 120);
+  svg.innerHTML = `<defs><linearGradient id="cutFill" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="20">${colors.map((c, i) => `<stop offset="${i / (colors.length - 1)}" stop-color="${c}"/>`).join("")}</linearGradient></defs><path d="M0,120${profile.map(([x, e]) => `L${(x * 1000).toFixed(1)},${y(e).toFixed(1)}`).join("")}L1000,120Z" fill="url(#cutFill)" stroke="currentColor" stroke-width=".8" vector-effect="non-scaling-stroke"/>`;
 }
 
 // ---------- the plat preview has no parcels; say so, and point Wisconsin land to the plat search
@@ -182,18 +203,40 @@ function platNote(){
   if (state === "wi"){ const a = document.createElement("a"); a.href = CFG.plat_search; a.textContent = "Search the Wisconsin plat maps"; box.append(a); }
 }
 
-// ---------- title block
-function fitTitle(){
-  const t = $("bTitle");
-  t.textContent = S.title || "Your title"; t.classList.toggle("empty", !S.title);
-  $("bSub").textContent = S.subtitle || "Second line"; $("bSub").classList.toggle("empty", !S.subtitle);
-  t.style.fontSize = "";
-  const max = $("block").clientWidth * .96;
-  if (t.scrollWidth > max) t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * max / t.scrollWidth + "px";
+// ---------- the plat panel's enlargement: a second small map of the center, five times larger
+let inset = null;
+const insetZoom = () => Math.min(map.getZoom() + Math.log2(5), 18);
+function dropInset(){ if (inset){ inset.remove(); inset = null; } }
+function addInset(){
+  const el = sheet.querySelector('[data-f="inset"]');
+  if (!el || el.clientHeight < 40) return;
+  inset = new maplibregl.Map({container: el, style: bbcStyle(CFG.styles[S.style], CFG, BASE), center: S.center, zoom: insetZoom(), interactive: false, attributionControl: false, trackResize: false});
+  inset.getCanvas().tabIndex = -1;
 }
+map.on("moveend", () => { if (inset) inset.jumpTo({center: map.getCenter(), zoom: insetZoom()}); });
+
+// ---------- lettering on the sheet. The place found fills the title until the visitor types one.
+function put(k, text){ sheet.querySelectorAll(`[data-f="${k}"]`).forEach(e => { e.textContent = text; }); }
+function fitTitle(){
+  put("title", S.title); put("subtitle", S.subtitle); put("colon", S.title && S.subtitle ? ": " : "");
+  const t = sheet.querySelector(".title"); if (!t) return;
+  t.style.fontSize = "";
+  const max = t.parentElement.clientWidth;
+  const range = document.createRange(); range.selectNodeContents(t);
+  const w = range.getBoundingClientRect().width;
+  if (!["atlas", "driftless"].includes(S.style) && w > max) t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * max / w * .99 + "px";
+}
+let ownTitle = changed;
 for (const k of ["title", "subtitle"]){
   $(k).value = S[k];
-  $(k).addEventListener("input", () => { S[k] = $(k).value.trim(); changed = true; fitTitle(); });
+  $(k).addEventListener("input", () => { S[k] = $(k).value.trim(); changed = ownTitle = true; fitTitle(); });
+}
+function titleFrom(hit){
+  if (ownTitle) return;
+  const a = hit.address || {}, us = a.country_code === "us";
+  S.title = cut(hit.name || hit.display_name.split(",")[0], 48);
+  S.subtitle = cut([a.county, a.state, us ? "" : a.country].filter((v, i, l) => v && v !== S.title && l.indexOf(v) === i).join(", "), 70);
+  $("title").value = S.title; $("subtitle").value = S.subtitle; fitTitle();
 }
 
 // ---------- search
@@ -205,7 +248,7 @@ function go(hit, q){
   // Open at the style's own scale, wider only if the place needs it.
   const wide = Math.max((e - w) * Math.cos(c.lat * Math.PI / 180) / 360 * EARTH / (mapInches() * IN), (n - s) / 360 * EARTH / (mapInches() * $("map").clientHeight / $("map").clientWidth * IN)) * 1.1;
   S.center = [c.lng, c.lat]; S.scale = Math.max(CFG.styles[S.style].scales.open, wide);
-  changed = true; place(); S.places.forEach(side);
+  changed = true; titleFrom(hit); place(); S.places.forEach(side);
   say("Showing " + cut(hit.display_name, 140));
 }
 async function find(){
@@ -213,7 +256,7 @@ async function find(){
   if (!q || $("find").disabled) return;
   $("find").disabled = true; say("Searching."); $("hits").replaceChildren();
   try {
-    const u = new URL(CFG.geocoder); u.search = new URLSearchParams({format: "jsonv2", limit: 5, "accept-language": "en", q});
+    const u = new URL(CFG.geocoder); u.search = new URLSearchParams({format: "jsonv2", limit: 5, addressdetails: 1, "accept-language": "en", q});
     const r = await fetch(u); if (!r.ok) throw new Error(r.status);
     const hits = await r.json();
     if (!hits.length) say("No match. Try a nearby town, or drag the map to the place.");
