@@ -60,6 +60,7 @@ radios($("orients"), "orientation", [["portrait", word("Portrait")], ["landscape
 $("controls").addEventListener("submit", e => e.preventDefault());
 
 // ---------- map
+maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile);
 const sheet = $("sheet");
 const map = new maplibregl.Map({container: "map", style: bbcStyle(CFG.styles[S.style], CFG, BASE), center: S.center, zoom: 9, 
   pitchWithRotate: false, dragRotate: false, touchPitch: false, cooperativeGestures: true, trackResize: false, attributionControl: false});

@@ -23,7 +23,8 @@ Lays out a custom map request: style, place, size, orientation, title, and up to
 - `furniture.js`: the sheet around the map, one layout per style, after the printed sheets (plat panel, touring header and foot, atlas frame with cross section, Driftless corner lettering).
 - `style.js`: turns a style from the config into a MapLibre style. `builder.js`: the page.
 - `glyphs/`: EB Garamond and Barlow Semi Condensed map labels, Latin only, made with fontnik (SIL Open Font License).
-- `vendor/`: MapLibre GL JS 5.24.2.
+- `data/wisconsin-woods.pmtiles`: Wisconsin woodland, zoom 6 to 12, from ESA WorldCover 10 m 2021 v200 (CC BY 4.0). Built by `tools/build_woods.py`. Outside its box the map falls back to OpenStreetMap forest.
+- `vendor/`: MapLibre GL JS 5.24.2 and PMTiles.
 - Data: OpenFreeMap (OpenStreetMap), Terrain Tiles on AWS, Nominatim search (one search per press, no autocomplete). No API keys.
 - The layout link keeps the whole design in the URL hash, so opening a customer's link shows their exact layout.
 - Embedded on the store, it posts `bbc-custom-design`, `bbc-custom-height`, and `bbc-custom-event` messages to the page. On its own, it opens an email.

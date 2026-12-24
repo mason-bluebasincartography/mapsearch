@@ -13,10 +13,13 @@ function bbcStyle(s, cfg, base, relief){
   if (s.tints) L.push({id: "tints", type: "color-relief", source: "dem", paint: {"color-relief-color": bbcTints(s.tints, ...(relief || [0, 3000]))}});
   fill("farm", "landcover", inClass("farmland"), s.farm);
   fill("park", "landcover", inClass("grass"), s.park, .7);
-  fill("sand", "landcover", inClass("sand"), s.sand);
   fill("wet", "landcover", inClass("wetland"), s.wet);
-  fill("builtup", "landuse", inClass("residential", "suburb", "neighbourhood", "commercial", "industrial", "retail"), s.town, .6);
   fill("wood", "landcover", inClass("wood", "forest"), s.wood);
+  // Our own Wisconsin woodland (custom/data, from ESA WorldCover) covers the patchier OpenStreetMap ground wherever it has data.
+  // It is a mask read as elevation: 0 no data, 40 open, 255 wooded.
+  if (s.wood && cfg.woods) L.push({id: "woods", type: "color-relief", source: "woods", paint: {"color-relief-color": ["interpolate", ["linear"], ["elevation"], 0, "rgba(0,0,0,0)", 22, "rgba(0,0,0,0)", 30, s.land, 132, s.land, 158, s.wood]}});
+  fill("sand", "landcover", inClass("sand"), s.sand);
+  fill("builtup", "landuse", inClass("residential", "suburb", "neighbourhood", "commercial", "industrial", "retail"), s.town, .6);
   L.push({id: "shade", type: "hillshade", source: "dem", paint: {
     "hillshade-exaggeration": s.shade, "hillshade-shadow-color": s.shadow, "hillshade-highlight-color": s.light, "hillshade-accent-color": s.shadow, "hillshade-illumination-direction": 315}});
 
@@ -61,6 +64,7 @@ function bbcStyle(s, cfg, base, relief){
     version: 8, glyphs: base + "glyphs/{fontstack}/{range}.pbf",
     sources: {
       omt: {type: "vector", url: cfg.tiles, attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> <a href="https://www.openmaptiles.org/">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'},
+      ...(cfg.woods ? {woods: {type: "raster-dem", url: "pmtiles://" + base + cfg.woods, tileSize: 256, encoding: "terrarium"}} : {}),
       dem: {type: "raster-dem", tiles: [cfg.terrain], encoding: "terrarium", tileSize: 256, maxzoom: 13, attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>'}
     },
     layers: L
