@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Print sheet</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500&display=swap" rel="stylesheet">
+<link href="../custom/vendor/maplibre-gl.css" rel="stylesheet"><link href="sheet.css" rel="stylesheet">
+<style>html,body{margin:0;background:#DECB92;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body><div id="sheet"></div>
+<script src="../custom/vendor/maplibre-gl.js"></script><script src="../custom/vendor/pmtiles.js"></script><script src="link.js"></script><script src="sheet.js"></script>
+<script>
+// tools/render_order.py opens this page with a layout link and calls draw().
+maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile);
+async function draw(outPx){
+  const [cfg, gaz] = await Promise.all(["config.json", "data/gazetteer.json"].map(async f => (await fetch(f)).json()));
+  const d = bbcLink.read(location.hash, cfg); if (!d) throw new Error("This is not a layout link.");
+  const info = await bbcSheet.drawSheet(document.getElementById("sheet"), cfg, d, gaz, {outPx, timeout: 500000});
+  return {design: d, info};
+}
+</script></body></html>

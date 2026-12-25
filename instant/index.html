@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your Wisconsin map, Blue Basin Cartography</title>
+<meta name="description" content="Frame any place in Wisconsin, name it, mark up to five spots, and see the finished 24 by 36 map before you order.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Barlow+Semi+Condensed:wght@500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="../custom/vendor/maplibre-gl.css" rel="stylesheet">
+<link href="sheet.css" rel="stylesheet">
+<link href="page.css" rel="stylesheet">
+</head>
+<body>
+<header><p class="mark"><a href="https://bluebasincartography.com">Blue Basin Cartography</a></p><h1>Make your Wisconsin map</h1></header>
+<main id="app">
+  <form id="controls" autocomplete="off">
+    <div class="group combo">
+      <label for="q">Place</label>
+      <input id="q" type="search" placeholder="Town or lake in Wisconsin" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" enterkeyhint="search">
+      <ul id="hits" role="listbox" aria-label="Places" hidden></ul>
+      <p id="status" class="hint" role="status">For an address, find the nearest town, then drag the map.</p>
+    </div>
+    <fieldset><legend>Shape</legend><div class="seg">
+      <label><input type="radio" name="o" value="landscape"><span>Wide</span></label>
+      <label><input type="radio" name="o" value="portrait"><span>Tall</span></label></div></fieldset>
+    <div class="group"><label for="t">Title</label><input id="t"></div>
+    <div class="group"><label for="u">Second line</label><input id="u"></div>
+    <div class="group"><span class="label" id="pl">Marked places</span><ol id="places" aria-labelledby="pl"></ol>
+      <button class="btn" type="button" id="add">Mark a place</button>
+      <p class="hint">The marker lands in the middle of the map. Drag it into position.</p></div>
+  </form>
+  <section id="frameView" aria-label="Frame your map">
+    <div class="stage"><div id="frame"><div id="map"></div><div id="overlay" aria-hidden="true"></div></div></div>
+    <p id="readout" class="hint"></p>
+    <p class="hint">This is a rough view for framing. The finished map has the roads, lakes, hills, and names drawn in.</p>
+    <p id="warn" class="note" hidden></p>
+    <button class="btn primary" type="button" id="see">See the finished map</button>
+  </section>
+  <section id="proofView" aria-label="Your finished map" hidden>
+    <div class="stage" id="proofStage" tabindex="0" aria-label="Finished map. Press Enter to look closer or step back."><div id="sheet"></div><p id="busy" role="status"></p></div>
+    <div id="proofActs" hidden>
+      <p class="hint" id="zoomHint">Select the map to look closer.</p>
+      <label class="check"><input type="checkbox" id="ok"><span>I checked the title, the spelling, and the marked places. This is the map you will print.</span></label>
+      <div class="actions"><button class="btn primary" type="button" id="order" disabled></button><button class="btn" type="button" id="copy">Copy a link to this map</button></div>
+      <p id="done" class="hint" role="status"></p>
+    </div>
+    <button class="btn" type="button" id="back">Change something</button>
+    <p class="hint terms">24 by 36 inches, on semi-glossy paper. We open every file and match it to your order before it prints. We do not add names, move roads, or show property lines on this map. For that, <a id="custom">ask us for a custom map</a>.</p>
+  </section>
+</main>
+<script src="../custom/vendor/maplibre-gl.js"></script><script src="../custom/vendor/pmtiles.js"></script>
+<script src="link.js"></script><script src="sheet.js"></script><script src="page.js"></script>
+</body>
+</html>

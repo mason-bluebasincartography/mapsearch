@@ -1,0 +1,30 @@
+{
+  "store_url": "https://bluebasincartography.com",
+  "custom_page": "https://bluebasincartography.com/pages/custom-maps",
+  "email": "mason@bluebasincartography.com",
+  "ordering_open": false,
+  "variant_id": "68484327113018",
+  "price": "$79",
+  "design_version": 1,
+  "tiles": "https://tiles.openfreemap.org/planet",
+  "terrain": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+  "woods": "../custom/data/wisconsin-woods.pmtiles",
+  "outline": "../custom/wisconsin.json",
+  "woods_bounds": [-93.0, 42.3, -86.7, 47.2],
+  "sheet": {"inches": [24, 36], "bleed": 0.1575},
+  "scales": {"min": 20000, "max": 60000, "town": 32000, "water": 26000},
+  "max_places": 5,
+  "title_max": 32,
+  "subtitle_max": 44,
+  "label_max": 28,
+  "print": {"min_ppi": 220, "detail_scale": 40000, "max_canvas_px": 8192},
+  "proof_px": {"desktop": 3200, "phone": 2000},
+  "start": {"o": "landscape", "c": [-90.0679, 43.1770], "k": 32000, "t": "Spring Green", "u": "Sauk County, Wisconsin", "p": []},
+  "colors": {
+    "paper": "#E9DBB4", "ink": "#1C1A14", "land": "#DECB92", "wood": "#93995F", "wet": "#BFC68C", "park": "#C3C78C",
+    "town": "#DDB689", "sand": "#E7D8AA", "water": "#A9CBDA", "shore": "#4A4632", "stream": "#6E9DB0", "water_text": "#2D5580",
+    "road_major": "#9A4F2C", "road_minor": "#8A5F38", "rail": "#5B4A32", "border": "#6B5A3C", "building": "#B0814F",
+    "shadow": "#3E3A1E", "light": "#F6EBC4", "land_text": "#4C3F22", "tree": "#565C33", "marker": "#963426"
+  },
+  "credit": "Map data © OpenStreetMap contributors, © OpenMapTiles, OpenFreeMap. Place names: USGS. Terrain Tiles: USGS 3DEP and others. Woodland: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021)."
+}
